@@ -99,6 +99,20 @@ The Simple Icons collection is distributed under [CC0 1.0](./LICENSE.md). Indivi
 | Lit Protocol | [litprotocol.svg](./litprotocol.svg) | Official project artwork | [Source](https://mintcdn.com/litprotocol/QETV3ZoD4rHDsUls/logo/light.svg) | Official website brand asset; trademark rights remain with the brand owner. Standalone SVG sanitation; original vector paths preserved. |
 | Sign Protocol | [signprotocol.svg](./signprotocol.svg) | Official project artwork | [Source](https://docs.sign.global/assets/brand/sign-logo.png) | Official website/repository brand asset; trademark rights remain with the brand owner. Original official PNG bytes embedded unchanged in a self-contained SVG. |
 | Web3Auth | [web3auth.svg](./web3auth.svg) | Official project artwork | [Source](https://web3auth.io/images/web-3-auth-logo-light.svg) | Official website brand asset; trademark rights remain with the brand owner. Standalone SVG sanitation; original vector paths preserved. |
+| C# | [csharp.svg](./csharp.svg) | Devicon 2.17.0 | [Source](https://github.com/devicons/devicon/blob/v2.17.0/icons/csharp/csharp-original.svg) | MIT (collection) |
+| PowerShell | [powershell.svg](./powershell.svg) | Devicon 2.17.0 | [Source](https://github.com/devicons/devicon/blob/v2.17.0/icons/powershell/powershell-original.svg) | MIT (collection) |
+| .NET / WPF | [dotnet.svg](./dotnet.svg) | Simple Icons 16.37.0 | [Source](https://cdn.jsdelivr.net/npm/simple-icons@16.37.0/icons/dotnet.svg) | CC0-1.0 (collection) |
+| GitHub Actions | [githubactions.svg](./githubactions.svg) | Simple Icons 16.37.0 | [Source](https://cdn.jsdelivr.net/npm/simple-icons@16.37.0/icons/githubactions.svg) | CC0-1.0 (collection) |
+| Inno Setup | [innosetup.svg](./innosetup.svg) | Official project artwork | [Source](https://jrsoftware.org/favicon.svg) | Official site’s icon. Standalone SVG uses the original vector paths. |
+| Playwright | [playwright.svg](./playwright.svg) | Devicon 2.17.0 | [Source](https://github.com/devicons/devicon/blob/v2.17.0/icons/playwright/playwright-original.svg) | MIT (collection) |
+| Ollama | [ollama.svg](./ollama.svg) | Simple Icons 16.37.0 | [Source](https://cdn.jsdelivr.net/npm/simple-icons@16.37.0/icons/ollama.svg) | CC0-1.0 (collection) |
+| Open-Meteo | [openmeteo.svg](./openmeteo.svg) | Official project artwork | [Source](https://open-meteo.com/favicon.ico) | Official site’s icon, embedded losslessly as PNG. |
+| CrazyGames SDK | [crazygames.svg](./crazygames.svg) | Official project artwork | [Source](https://docs.crazygames.com/img/favicon.png) | Official SDK documentation icon, embedded locally. |
+| Instagram Embeds | [instagram.svg](./instagram.svg) | Simple Icons 16.37.0 | [Source](https://cdn.jsdelivr.net/npm/simple-icons@16.37.0/icons/instagram.svg) | CC0-1.0 (collection) |
+| Baileys | [baileys.svg](./baileys.svg) | Official project artwork | [Source](https://github.com/WhiskeySockets/Baileys/blob/master/Media/logo.png) | MIT (official repository). Original blob: `1ed36bfd9f48884174937b0fc94b977002459ea4`. |
+| Cheerio | [cheerio.svg](./cheerio.svg) | Simple Icons 16.37.0 | [Source](https://cdn.jsdelivr.net/npm/simple-icons@16.37.0/icons/cheerio.svg) | CC0-1.0 (collection) |
+| fast-xml-parser | [fastxmlparser.svg](./fastxmlparser.svg) | Official project artwork | [Source](https://github.com/NaturalIntelligence/fast-xml-parser/blob/master/static/img/fxp_logo.png) | MIT (official repository). Original blob: `ba1af0a2c1dd27aac889c2d3c1d5036d2223cccd`. |
+| Pino | [pino.svg](./pino.svg) | Simple Icons 16.37.0 | [Source](https://cdn.jsdelivr.net/npm/simple-icons@16.37.0/icons/pino.svg) | CC0-1.0 (collection) |
 
 ## Evidence and supporting libraries
 

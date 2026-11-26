@@ -4,33 +4,13 @@
 
 <p>
 <a href="https://takneekitanmay.tech">
-<picture>
+<img src="https://komarev.com/ghpvc/?username=tanmay-tiwari-20&amp;style=pixel" width="0" height="0" alt="" /><picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./cards/dark/hero-mobile.svg" />
   <source media="(max-width: 600px)" srcset="./cards/light/hero-mobile.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./cards/dark/hero.svg" />
-  <img src="./cards/light/hero.svg" width="100%" alt="Tanmay Tiwari — full-stack developer from India. Building web apps and real-time experiences." />
+  <img src="./cards/light/hero.svg" width="100%" alt="Tanmay Tiwari. Full-stack developer from India. I turn ideas into things you can use. 1,221 profile views." />
 </picture>
 </a>
-</p>
-
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./cards/dark/profile-views-icon.svg" />
-  <img src="./cards/light/profile-views-icon.svg" width="32" height="32" alt="" />
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://komarev.com/ghpvc/?username=tanmay-tiwari-20&amp;label=PROFILE+VIEWS&amp;color=b82f2b&amp;style=for-the-badge&amp;abbreviated=true" />
-  <img src="https://komarev.com/ghpvc/?username=tanmay-tiwari-20&amp;label=PROFILE+VIEWS&amp;color=dc342f&amp;style=for-the-badge&amp;abbreviated=true" height="32" alt="Profile views for tanmay-tiwari-20" />
-</picture>
-</p>
-
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./cards/dark/connect-mobile.svg" />
-  <source media="(max-width: 600px)" srcset="./cards/light/connect-mobile.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="./cards/dark/connect.svg" />
-  <img src="./cards/light/connect.svg" width="100%" alt="Connect with Tanmay through his portfolio, LinkedIn, Instagram, GitHub, or email." />
-</picture>
 </p>
 
 <p>
@@ -88,7 +68,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./cards/dark/skills-01-mobile.svg" />
   <source media="(max-width: 600px)" srcset="./cards/light/skills-01-mobile.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./cards/dark/skills-01.svg" />
-  <img src="./cards/light/skills-01.svg" width="100%" alt="Languages &amp; data: JavaScript; TypeScript; HTML; CSS; Python; EJS; NumPy; pandas; Streamlit. Authentic logo and name tiles." />
+  <img src="./cards/light/skills-01.svg" width="100%" alt="Languages &amp; data: JavaScript; TypeScript; HTML; CSS; Python; EJS; NumPy; pandas; Streamlit; C#. Authentic logo and name tiles." />
 </picture>
 </p>
 
@@ -97,7 +77,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./cards/dark/skills-02-mobile.svg" />
   <source media="(max-width: 600px)" srcset="./cards/light/skills-02-mobile.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./cards/dark/skills-02.svg" />
-  <img src="./cards/light/skills-02.svg" width="100%" alt="Interfaces &amp; styling: React; Next.js; React Router; Redux; Zustand; Recoil; Valtio; Radix UI; Chakra UI; Bootstrap; jQuery; Materialize; React Hook Form; Chart.js; Recharts; Lucide; Remix Icon; Font Awesome; Swiper; SweetAlert; Tailwind CSS; Emotion; Styled Components; PostCSS; Autoprefixer; Google Fonts. Authentic logo and name tiles." />
+  <img src="./cards/light/skills-02.svg" width="100%" alt="Interfaces &amp; styling: React; Next.js; React Router; Redux; Zustand; Recoil; Valtio; Radix UI; Chakra UI; Bootstrap; jQuery; Materialize; React Hook Form; Chart.js; Recharts; Lucide; Remix Icon; Font Awesome; Swiper; SweetAlert; Tailwind CSS; Emotion; Styled Components; PostCSS; Autoprefixer; Google Fonts; .NET / WPF. Authentic logo and name tiles." />
 </picture>
 </p>
 
@@ -115,7 +95,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./cards/dark/skills-04-mobile.svg" />
   <source media="(max-width: 600px)" srcset="./cards/light/skills-04-mobile.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./cards/dark/skills-04.svg" />
-  <img src="./cards/light/skills-04.svg" width="100%" alt="Backend &amp; authentication: Node.js; Express; Socket.IO; Axios; Zod; Passport; Clerk; NextAuth.js; jsonwebtoken; dotenv. Authentic logo and name tiles." />
+  <img src="./cards/light/skills-04.svg" width="100%" alt="Backend &amp; authentication: Node.js; Express; Socket.IO; Axios; Zod; Passport; Clerk; NextAuth.js; jsonwebtoken; dotenv; Pino. Authentic logo and name tiles." />
 </picture>
 </p>
 
@@ -124,7 +104,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./cards/dark/skills-05-mobile.svg" />
   <source media="(max-width: 600px)" srcset="./cards/light/skills-05-mobile.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./cards/dark/skills-05.svg" />
-  <img src="./cards/light/skills-05.svg" width="100%" alt="Data, content &amp; maps: MongoDB; Mongoose; Redis; PostgreSQL; Neon; Drizzle; Sanity; Leaflet; Google Maps. Authentic logo and name tiles." />
+  <img src="./cards/light/skills-05.svg" width="100%" alt="Data, content &amp; maps: MongoDB; Mongoose; Redis; PostgreSQL; Neon; Drizzle; Sanity; Leaflet; Google Maps; Cheerio; fast-xml-parser. Authentic logo and name tiles." />
 </picture>
 </p>
 
@@ -133,7 +113,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./cards/dark/skills-06-mobile.svg" />
   <source media="(max-width: 600px)" srcset="./cards/light/skills-06-mobile.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./cards/dark/skills-06.svg" />
-  <img src="./cards/light/skills-06.svg" width="100%" alt="Platforms &amp; integrations: Cloudinary; Vercel Analytics; Google Gemini; Stream; Puter.js; EmailJS; Nodemailer; Resend. Authentic logo and name tiles." />
+  <img src="./cards/light/skills-06.svg" width="100%" alt="Platforms &amp; integrations: Cloudinary; Vercel Analytics; Google Gemini; Stream; Puter.js; EmailJS; Nodemailer; Resend; Ollama; Open-Meteo; CrazyGames SDK; Instagram Embeds; Baileys. Authentic logo and name tiles." />
 </picture>
 </p>
 
@@ -142,7 +122,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./cards/dark/skills-07-mobile.svg" />
   <source media="(max-width: 600px)" srcset="./cards/light/skills-07-mobile.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./cards/dark/skills-07.svg" />
-  <img src="./cards/light/skills-07.svg" width="100%" alt="Build, testing &amp; utilities: npm; Docker / Compose; Vite; ESLint; Prettier; Nodemon; Create React App; Workbox; PDF.js; date-fns; Moment.js; Day.js; Testing Library; Vitest. Authentic logo and name tiles." />
+  <img src="./cards/light/skills-07.svg" width="100%" alt="Build, testing &amp; utilities: npm; Docker / Compose; Vite; ESLint; Prettier; Nodemon; Create React App; Workbox; PDF.js; date-fns; Moment.js; Day.js; Testing Library; Vitest; PowerShell; GitHub Actions; Inno Setup; Playwright. Authentic logo and name tiles." />
 </picture>
 </p>
 
@@ -160,7 +140,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./cards/dark/activity-mobile.svg" />
   <source media="(max-width: 600px)" srcset="./cards/light/activity-mobile.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./cards/dark/activity.svg" />
-  <img src="./cards/light/activity.svg" width="100%" alt="Monthly GitHub contributions, active days, streaks, and busiest day, calculated from the displayed activity window." />
+  <img src="./cards/light/activity.svg" width="100%" alt="Monthly public commits indexed by GitHub across the last 12 calendar months." />
 </picture>
 </p>
 

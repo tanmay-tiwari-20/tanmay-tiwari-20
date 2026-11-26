@@ -74,6 +74,13 @@ class GitHubClient:
                     message = str(json.loads(exc.read(4096)).get("message", ""))
                 except (ValueError, UnicodeDecodeError):
                     pass
+                if exc.code in (403, 429) and exc.headers.get("X-RateLimit-Remaining") == "0" and attempt < 2:
+                    reset = exc.headers.get("X-RateLimit-Reset", "")
+                    if reset.isdecimal():
+                        delay = max(1, int(reset) - time.time() + 1)
+                        if delay <= 65:
+                            time.sleep(delay)
+                            continue
                 if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
                     raise GitHubAPIError(exc.code, message) from None
             except (URLError, TimeoutError):
@@ -141,6 +148,8 @@ def manifest_kind(path):
         return "package.json"
     if name == "pyproject.toml":
         return "pyproject.toml"
+    if name.endswith(".csproj"):
+        return "csproj"
     if re.fullmatch(r"requirements[^/]*\.txt", name):
         return "requirements.txt"
     return None
@@ -261,10 +270,15 @@ def write_outputs(outputs):
                 temporary.unlink()
 
 
-def refresh(client, output_dir=ROOT / "data", as_of=None, username=USERNAME, aggregate_fn=None, raw_output=None):
+def refresh(client, output_dir=ROOT / "data", as_of=None, username=USERNAME, aggregate_fn=None, raw_output=None,
+            metadata_only=False):
     as_of = as_of or datetime.now(INDIA).date()
     repositories, pages = list_public_repositories(client, username)
     metrics = build_metrics(repositories, username, as_of, pages)
+    metrics_output = (Path(output_dir) / "repository-metrics.json", metrics)
+    if metadata_only:
+        write_outputs([metrics_output])
+        return metrics, None, None
     eligible, _ = eligible_repositories(repositories, username)
     raw = {"repositories": [scan_repository(client, repo) for repo in eligible], "failures": []}
     if aggregate_fn is None:
@@ -273,7 +287,7 @@ def refresh(client, output_dir=ROOT / "data", as_of=None, username=USERNAME, agg
     technologies = aggregate_fn(raw, metrics)
     if technologies.get("username") != username or technologies.get("as_of") != as_of.isoformat() or technologies.get("repository_count") != len(eligible) or technologies.get("failures"):
         raise ValueError("Technology aggregation identity, denominator or completeness is invalid")
-    outputs = [(Path(output_dir) / "repository-metrics.json", metrics), (Path(output_dir) / "technologies.json", technologies)]
+    outputs = [metrics_output, (Path(output_dir) / "technologies.json", technologies)]
     if raw_output is not None:
         outputs.append((Path(raw_output), raw))
     write_outputs(outputs)
@@ -286,9 +300,16 @@ def main():
     parser.add_argument("--as-of", type=date.fromisoformat, default=datetime.now(INDIA).date())
     parser.add_argument("--output-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--raw-output", type=Path)
+    parser.add_argument("--metadata-only", action="store_true", help="Refresh repository and language data without auditing dependencies")
     args = parser.parse_args()
-    metrics, technologies, _ = refresh(GitHubClient(), args.output_dir, args.as_of, args.username, raw_output=args.raw_output)
-    print(f"Refreshed {metrics['repository_count']} public non-fork repositories and {len(technologies['technologies'])} detected technologies.")
+    if args.metadata_only and args.raw_output is not None:
+        parser.error("--raw-output requires a full technology audit")
+    metrics, technologies, _ = refresh(GitHubClient(), args.output_dir, args.as_of, args.username,
+                                      raw_output=args.raw_output, metadata_only=args.metadata_only)
+    summary = f"Refreshed {metrics['repository_count']} public non-fork repositories through {metrics['as_of']}"
+    if technologies is not None:
+        summary += f" and audited {len(technologies['technologies'])} detected technologies"
+    print(summary + ".")
 
 
 if __name__ == "__main__":

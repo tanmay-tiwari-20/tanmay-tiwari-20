@@ -1,16 +1,16 @@
 {
   "username": "tanmay-tiwari-20",
-  "verified_on": "2026-11-12",
-  "base_audit_as_of": "2026-11-12",
-  "scope": "Supplemental source and configuration evidence from public default branches. Immutable Git blob URLs identify the exact inspected file contents. These observations supplement the complete stored repository audit; they do not claim a complete historical or runtime-usage audit.",
+  "verified_on": "2026-11-26",
+  "base_audit_as_of": "2026-11-26",
+  "scope": "Additional source and configuration evidence from public default branches. Git blob URLs identify the inspected file contents and supplement the separate manifest, CDN, and language audit.",
   "repository_comparison": {
-    "checked_on": "2026-11-12",
-    "method": "GitHub connector repository search for user:tanmay-tiwari-20, page 1, 100 results requested",
-    "public_repositories_returned": 47,
-    "public_projects_excluding_profile": 46,
-    "new_project_names": [],
+    "checked_on": "2026-11-26",
+    "method": "GitHub repository search and the public owner listing, verified against shallow Git snapshots of all eligible default branches.",
+    "public_repositories_returned": 50,
+    "public_projects_excluding_profile": 49,
+    "new_project_names": ["Crest", "startup-opportunity-digest", "vivid"],
     "stored_project_names_not_returned": [],
-    "note": "All 46 stored project names were returned. The normalized search result does not expose fork flags or total_count, so this comparison does not replace the stored complete audit."
+    "note": "Public fork and ownership metadata determine eligibility. The profile repository was the sole exclusion."
   },
   "skills": [
     {
@@ -92,9 +92,9 @@
         {
           "repository": "Unoverse",
           "path": "docker-compose.yml",
-          "blob_sha": "d7243cc252d92cee6837f8a7bcbf6a2a87570808",
-          "url": "https://api.github.com/repos/tanmay-tiwari-20/Unoverse/git/blobs/d7243cc252d92cee6837f8a7bcbf6a2a87570808",
-          "file_url": "https://github.com/tanmay-tiwari-20/Unoverse/blob/main/docker-compose.yml",
+          "blob_sha": "f0e5c6321c446a1efe52b684bac03b2f91874dfc",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Unoverse/git/blobs/f0e5c6321c446a1efe52b684bac03b2f91874dfc",
+          "file_url": "https://github.com/tanmay-tiwari-20/Unoverse/blob/8e53b1e91031be71df67ded308750fdbe3819421/docker-compose.yml",
           "excerpt": "services:\n  redis:\n    image: redis:7-alpine\n  backend:\n    build: ./backend"
         }
       ]
@@ -106,9 +106,9 @@
         {
           "repository": "Unoverse",
           "path": "docker-compose.yml",
-          "blob_sha": "d7243cc252d92cee6837f8a7bcbf6a2a87570808",
-          "url": "https://api.github.com/repos/tanmay-tiwari-20/Unoverse/git/blobs/d7243cc252d92cee6837f8a7bcbf6a2a87570808",
-          "file_url": "https://github.com/tanmay-tiwari-20/Unoverse/blob/main/docker-compose.yml",
+          "blob_sha": "f0e5c6321c446a1efe52b684bac03b2f91874dfc",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Unoverse/git/blobs/f0e5c6321c446a1efe52b684bac03b2f91874dfc",
+          "file_url": "https://github.com/tanmay-tiwari-20/Unoverse/blob/8e53b1e91031be71df67ded308750fdbe3819421/docker-compose.yml",
           "excerpt": "#   docker compose up --build\nservices:\n  redis:\n    image: redis:7-alpine\n  backend:\n    build: ./backend"
         }
       ]
@@ -120,16 +120,16 @@
         {
           "repository": "Unoverse",
           "path": "docker-compose.yml",
-          "blob_sha": "d7243cc252d92cee6837f8a7bcbf6a2a87570808",
-          "url": "https://api.github.com/repos/tanmay-tiwari-20/Unoverse/git/blobs/d7243cc252d92cee6837f8a7bcbf6a2a87570808",
-          "file_url": "https://github.com/tanmay-tiwari-20/Unoverse/blob/main/docker-compose.yml",
+          "blob_sha": "f0e5c6321c446a1efe52b684bac03b2f91874dfc",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Unoverse/git/blobs/f0e5c6321c446a1efe52b684bac03b2f91874dfc",
+          "file_url": "https://github.com/tanmay-tiwari-20/Unoverse/blob/8e53b1e91031be71df67ded308750fdbe3819421/docker-compose.yml",
           "excerpt": "image: redis:7-alpine\ncommand: [\"redis-server\", \"--appendonly\", \"yes\"]\nSTORE: redis\nREDIS_URL: redis://redis:6379"
         }
       ]
     },
     {
       "name": "Node.js",
-      "repositories": ["Resumify", "Unoverse"],
+      "repositories": ["Resumify", "startup-opportunity-digest", "Unoverse", "vivid"],
       "evidence": [
         {
           "repository": "Resumify",
@@ -142,16 +142,32 @@
         {
           "repository": "Unoverse",
           "path": "backend/package.json",
-          "blob_sha": "a55a5aef09c0b3757653a127ab7d6b1457ecffdc",
-          "url": "https://api.github.com/repos/tanmay-tiwari-20/Unoverse/git/blobs/a55a5aef09c0b3757653a127ab7d6b1457ecffdc",
-          "file_url": "https://github.com/tanmay-tiwari-20/Unoverse/blob/main/backend/package.json",
+          "blob_sha": "c9116041f665bbe9d36aed6a19fb7360b9298e36",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Unoverse/git/blobs/c9116041f665bbe9d36aed6a19fb7360b9298e36",
+          "file_url": "https://github.com/tanmay-tiwari-20/Unoverse/blob/8e53b1e91031be71df67ded308750fdbe3819421/backend/package.json",
           "excerpt": "\"main\": \"dist/index.js\",\n\"start\": \"node dist/index.js\""
+        },
+        {
+          "repository": "startup-opportunity-digest",
+          "path": "package.json",
+          "blob_sha": "b3a0cddc36a1f5cc6f00aa96d0eb2f29e3a25b95",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/startup-opportunity-digest/git/blobs/b3a0cddc36a1f5cc6f00aa96d0eb2f29e3a25b95",
+          "file_url": "https://github.com/tanmay-tiwari-20/startup-opportunity-digest/blob/e62c823f02506a1bb889841ccdef5063ca6e0d9f/package.json",
+          "excerpt": "\"node\": \">=24\"\n\"test\": \"node --test test/*.test.mjs\","
+        },
+        {
+          "repository": "vivid",
+          "path": "package.json",
+          "blob_sha": "2fb32778da4a5e5491913dfb2d28970e1e75bd34",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/vivid/git/blobs/2fb32778da4a5e5491913dfb2d28970e1e75bd34",
+          "file_url": "https://github.com/tanmay-tiwari-20/vivid/blob/2151889fdec65d2572432df8fa6a1c76b3e0847d/package.json",
+          "excerpt": "\"test\": \"node --test tests/content-backend.mjs tests/admin-reliability.mjs tests/cloudinary-storage.mjs tests/cloudinary-upload.mjs tests/cloudinary-media.mjs tests/instagram-reels.mjs tests/hero-priority.mjs\","
         }
       ]
     },
     {
       "name": "npm",
-      "repositories": ["Resumify"],
+      "repositories": ["Resumify", "startup-opportunity-digest", "Unoverse"],
       "evidence": [
         {
           "repository": "Resumify",
@@ -160,6 +176,246 @@
           "url": "https://api.github.com/repos/tanmay-tiwari-20/Resumify/git/blobs/207bf937e383fd111f21287c1eb2d80589fc4306",
           "file_url": "https://github.com/tanmay-tiwari-20/Resumify/blob/main/Dockerfile",
           "excerpt": "RUN npm ci\nRUN npm ci --omit=dev\nRUN npm run build\nCMD [\"npm\", \"run\", \"start\"]"
+        },
+        {
+          "repository": "startup-opportunity-digest",
+          "path": ".github/workflows/digest.yml",
+          "blob_sha": "b6eb63c3e98bf9dbbae6b7d192163fd0aee2ba00",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/startup-opportunity-digest/git/blobs/b6eb63c3e98bf9dbbae6b7d192163fd0aee2ba00",
+          "file_url": "https://github.com/tanmay-tiwari-20/startup-opportunity-digest/blob/e62c823f02506a1bb889841ccdef5063ca6e0d9f/.github/workflows/digest.yml",
+          "excerpt": "run: npm ci --omit=dev"
+        },
+        {
+          "repository": "Unoverse",
+          "path": ".github/workflows/ci.yml",
+          "blob_sha": "b3b1d4469b2305837a78677e6ffebd38eb3fb996",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Unoverse/git/blobs/b3b1d4469b2305837a78677e6ffebd38eb3fb996",
+          "file_url": "https://github.com/tanmay-tiwari-20/Unoverse/blob/8e53b1e91031be71df67ded308750fdbe3819421/.github/workflows/ci.yml",
+          "excerpt": "- run: npm ci"
+        }
+      ]
+    },
+    {
+      "name": ".NET / WPF",
+      "repositories": ["Crest"],
+      "evidence": [
+        {
+          "repository": "Crest",
+          "path": "src/Crest/Crest.csproj",
+          "blob_sha": "d1a7ee80addd613b074456399d824ca1166fef64",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Crest/git/blobs/d1a7ee80addd613b074456399d824ca1166fef64",
+          "file_url": "https://github.com/tanmay-tiwari-20/Crest/blob/cb31714e65d932cb2a2129dce3eaf60502180065/src/Crest/Crest.csproj",
+          "excerpt": "<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>\n<UseWPF>true</UseWPF>\n<UseWindowsForms>true</UseWindowsForms>"
+        },
+        {
+          "repository": "Crest",
+          "path": "src/Crest/App.xaml",
+          "blob_sha": "8bb46d0d50922eda47591bd845fc1914c04ae759",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Crest/git/blobs/8bb46d0d50922eda47591bd845fc1914c04ae759",
+          "file_url": "https://github.com/tanmay-tiwari-20/Crest/blob/cb31714e65d932cb2a2129dce3eaf60502180065/src/Crest/App.xaml",
+          "excerpt": "<Application xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\" xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\" x:Class=\"Crest.App\" ShutdownMode=\"OnExplicitShutdown\">"
+        },
+        {
+          "repository": "Crest",
+          "path": "src/Crest/App.xaml.cs",
+          "blob_sha": "086204020f1d99a1f4ddd0b16b8ecef94d7088fd",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Crest/git/blobs/086204020f1d99a1f4ddd0b16b8ecef94d7088fd",
+          "file_url": "https://github.com/tanmay-tiwari-20/Crest/blob/cb31714e65d932cb2a2129dce3eaf60502180065/src/Crest/App.xaml.cs",
+          "excerpt": "public partial class App : Application\n_tray = new Forms.NotifyIcon { Text = \"Crest · desktop controls\", Visible = true };"
+        }
+      ]
+    },
+    {
+      "name": "GitHub Actions",
+      "repositories": ["Crest", "Portfolio-2.0", "startup-opportunity-digest", "Unoverse"],
+      "evidence": [
+        {
+          "repository": "Crest",
+          "path": ".github/workflows/ci.yml",
+          "blob_sha": "d26a8614778e2d288b3ec13370b0d55505f3d2b7",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Crest/git/blobs/d26a8614778e2d288b3ec13370b0d55505f3d2b7",
+          "file_url": "https://github.com/tanmay-tiwari-20/Crest/blob/cb31714e65d932cb2a2129dce3eaf60502180065/.github/workflows/ci.yml",
+          "excerpt": "runs-on: windows-2025\nuses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0"
+        },
+        {
+          "repository": "Portfolio-2.0",
+          "path": ".github/workflows/refresh-github-contributions.yml",
+          "blob_sha": "1487fd574b3da2f0e864a8f209ed1362de869c4d",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Portfolio-2.0/git/blobs/1487fd574b3da2f0e864a8f209ed1362de869c4d",
+          "file_url": "https://github.com/tanmay-tiwari-20/Portfolio-2.0/blob/d91273cad263a960fab05941fcd88596864d7f2e/.github/workflows/refresh-github-contributions.yml",
+          "excerpt": "schedule:\nuses: actions/setup-node@v4"
+        },
+        {
+          "repository": "startup-opportunity-digest",
+          "path": ".github/workflows/digest.yml",
+          "blob_sha": "b6eb63c3e98bf9dbbae6b7d192163fd0aee2ba00",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/startup-opportunity-digest/git/blobs/b6eb63c3e98bf9dbbae6b7d192163fd0aee2ba00",
+          "file_url": "https://github.com/tanmay-tiwari-20/startup-opportunity-digest/blob/e62c823f02506a1bb889841ccdef5063ca6e0d9f/.github/workflows/digest.yml",
+          "excerpt": "schedule:\nuses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0"
+        },
+        {
+          "repository": "Unoverse",
+          "path": ".github/workflows/ci.yml",
+          "blob_sha": "b3b1d4469b2305837a78677e6ffebd38eb3fb996",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Unoverse/git/blobs/b3b1d4469b2305837a78677e6ffebd38eb3fb996",
+          "file_url": "https://github.com/tanmay-tiwari-20/Unoverse/blob/8e53b1e91031be71df67ded308750fdbe3819421/.github/workflows/ci.yml",
+          "excerpt": "runs-on: ubuntu-latest\n- uses: actions/setup-node@v4"
+        }
+      ]
+    },
+    {
+      "name": "Inno Setup",
+      "repositories": ["Crest"],
+      "evidence": [
+        {
+          "repository": "Crest",
+          "path": "scripts/package.ps1",
+          "blob_sha": "e45f943185f0e24ba02f01ff97cd66d90c0eb00f",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Crest/git/blobs/e45f943185f0e24ba02f01ff97cd66d90c0eb00f",
+          "file_url": "https://github.com/tanmay-tiwari-20/Crest/blob/cb31714e65d932cb2a2129dce3eaf60502180065/scripts/package.ps1",
+          "excerpt": "$compiler = Join-Path $builderDir 'ISCC.exe'\n$arguments = '/Qp \"/DSourceDir=' + $distributionDir + '\" \"/DOutputDir=' + $outputDir + '\" /DAppVersion=' + $metadata.Version + ' /DAppFileVersion=' + $metadata.AssemblyVersion + ' \"' + (Join-Path $script:CrestRoot 'installer\\Crest.iss') + '\"'"
+        }
+      ]
+    },
+    {
+      "name": "Playwright",
+      "repositories": ["Unoverse"],
+      "evidence": [
+        {
+          "repository": "Unoverse",
+          "path": "frontend/tests/e2e/gameplay.test.mjs",
+          "blob_sha": "db50b96bc0292038e6901064f71ab52491a219ce",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Unoverse/git/blobs/db50b96bc0292038e6901064f71ab52491a219ce",
+          "file_url": "https://github.com/tanmay-tiwari-20/Unoverse/blob/8e53b1e91031be71df67ded308750fdbe3819421/frontend/tests/e2e/gameplay.test.mjs",
+          "excerpt": "import { chromium } from 'playwright-core';\nbrowser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}) });"
+        }
+      ]
+    },
+    {
+      "name": "Ollama",
+      "repositories": ["Crest"],
+      "evidence": [
+        {
+          "repository": "Crest",
+          "path": "src/Crest/Features/AiAssistantService.cs",
+          "blob_sha": "350c1b1881e9846b0e3b6a1f6cb3779888c5fb01",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Crest/git/blobs/350c1b1881e9846b0e3b6a1f6cb3779888c5fb01",
+          "file_url": "https://github.com/tanmay-tiwari-20/Crest/blob/cb31714e65d932cb2a2129dce3eaf60502180065/src/Crest/Features/AiAssistantService.cs",
+          "excerpt": "/// <summary>Read-only conversation with an explicitly selected existing local Ollama service. No tools or actions.</summary>\nusing var request = new HttpRequestMessage(HttpMethod.Post, new Uri(endpoint, \"api/chat\"));"
+        }
+      ]
+    },
+    {
+      "name": "Open-Meteo",
+      "repositories": ["Crest"],
+      "evidence": [
+        {
+          "repository": "Crest",
+          "path": "src/Crest/Features/WeatherService.cs",
+          "blob_sha": "5f6b651a74de3fa662e4f4f7db4f83a1b98f03dc",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Crest/git/blobs/5f6b651a74de3fa662e4f4f7db4f83a1b98f03dc",
+          "file_url": "https://github.com/tanmay-tiwari-20/Crest/blob/cb31714e65d932cb2a2129dce3eaf60502180065/src/Crest/Features/WeatherService.cs",
+          "excerpt": "/// <summary>Open-Meteo forecasts for a chosen city or an explicitly requested approximate Windows location.</summary>\nstring address = string.Format(CultureInfo.InvariantCulture, \"https://api.open-meteo.com/v1/forecast?latitude={0:R}&longitude={1:R}&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto\", latitude, longitude);"
+        }
+      ]
+    },
+    {
+      "name": "CrazyGames SDK",
+      "repositories": ["Unoverse"],
+      "evidence": [
+        {
+          "repository": "Unoverse",
+          "path": "frontend/src/lib/platform/crazyGamesSdkUrl.ts",
+          "blob_sha": "1af50fb2774789aea9a64d0d3a962298a2f68390",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Unoverse/git/blobs/1af50fb2774789aea9a64d0d3a962298a2f68390",
+          "file_url": "https://github.com/tanmay-tiwari-20/Unoverse/blob/8e53b1e91031be71df67ded308750fdbe3819421/frontend/src/lib/platform/crazyGamesSdkUrl.ts",
+          "excerpt": "export const CRAZYGAMES_SDK_SRC = 'https://sdk.crazygames.com/crazygames-sdk-v3.js';"
+        },
+        {
+          "repository": "Unoverse",
+          "path": "frontend/src/lib/platform/crazyGamesSdk.ts",
+          "blob_sha": "f05873a64c9dbbe36e4883981d0cc653fc201647",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/Unoverse/git/blobs/f05873a64c9dbbe36e4883981d0cc653fc201647",
+          "file_url": "https://github.com/tanmay-tiwari-20/Unoverse/blob/8e53b1e91031be71df67ded308750fdbe3819421/frontend/src/lib/platform/crazyGamesSdk.ts",
+          "excerpt": "export const loadCrazyGamesSdk = (): Promise<CrazyGamesSdk | null> => {\nif (window.CrazyGames?.SDK) return window.CrazyGames.SDK;"
+        }
+      ]
+    },
+    {
+      "name": "Instagram Embeds",
+      "repositories": ["vivid"],
+      "evidence": [
+        {
+          "repository": "vivid",
+          "path": "src/lib/instagram.ts",
+          "blob_sha": "bc3a0789fae4352f8750a8b0023d046fb5621410",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/vivid/git/blobs/bc3a0789fae4352f8750a8b0023d046fb5621410",
+          "file_url": "https://github.com/tanmay-tiwari-20/vivid/blob/2151889fdec65d2572432df8fa6a1c76b3e0847d/src/lib/instagram.ts",
+          "excerpt": "const url = `https://www.instagram.com/${kind}/${match[2]}/`;"
+        },
+        {
+          "repository": "vivid",
+          "path": "src/ReelPlayer.tsx",
+          "blob_sha": "3951f4b2202ca554f89f1e3bc29a88ea45326ec7",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/vivid/git/blobs/3951f4b2202ca554f89f1e3bc29a88ea45326ec7",
+          "file_url": "https://github.com/tanmay-tiwari-20/vivid/blob/2151889fdec65d2572432df8fa6a1c76b3e0847d/src/ReelPlayer.tsx",
+          "excerpt": "<iframe ref={instagramFrame} key={instagram.embed} src={instagram.embed} title={`${reel.title} on Instagram`} allow=\"autoplay; fullscreen; picture-in-picture; encrypted-media\" allowFullScreen scrolling=\"no\" referrerPolicy=\"strict-origin-when-cross-origin\" style={{ height: embedHeight, transform: `scale(${embedScale})` }} onLoad={() => setLoadedSource(reel.video)} onError={() => setFailedSource(reel.video)} />\n<a className=\"instagram-watch-link\" href={instagram.url} target=\"_blank\" rel=\"noopener noreferrer\"><Instagram size={17} aria-hidden=\"true\" /><span>Watch on Instagram</span><ArrowUpRight size={18} aria-hidden=\"true\" /></a>"
+        }
+      ]
+    },
+    {
+      "name": "Baileys",
+      "repositories": ["startup-opportunity-digest"],
+      "evidence": [
+        {
+          "repository": "startup-opportunity-digest",
+          "path": "relay.mjs",
+          "blob_sha": "e80a0e613070742dc33cd8a3ecbbc82b830afc19",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/startup-opportunity-digest/git/blobs/e80a0e613070742dc33cd8a3ecbbc82b830afc19",
+          "file_url": "https://github.com/tanmay-tiwari-20/startup-opportunity-digest/blob/e62c823f02506a1bb889841ccdef5063ca6e0d9f/relay.mjs",
+          "excerpt": "} from '@whiskeysockets/baileys';"
+        }
+      ]
+    },
+    {
+      "name": "Cheerio",
+      "repositories": ["startup-opportunity-digest"],
+      "evidence": [
+        {
+          "repository": "startup-opportunity-digest",
+          "path": "discovery.mjs",
+          "blob_sha": "2123083c7079fc021e6ab216a5d20c33282722b1",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/startup-opportunity-digest/git/blobs/2123083c7079fc021e6ab216a5d20c33282722b1",
+          "file_url": "https://github.com/tanmay-tiwari-20/startup-opportunity-digest/blob/e62c823f02506a1bb889841ccdef5063ca6e0d9f/discovery.mjs",
+          "excerpt": "import { load } from 'cheerio';\nconst $ = load(html);"
+        }
+      ]
+    },
+    {
+      "name": "fast-xml-parser",
+      "repositories": ["startup-opportunity-digest"],
+      "evidence": [
+        {
+          "repository": "startup-opportunity-digest",
+          "path": "collect-digest.mjs",
+          "blob_sha": "aa89f954228239e3a3db3e21cfb512136bc6c575",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/startup-opportunity-digest/git/blobs/aa89f954228239e3a3db3e21cfb512136bc6c575",
+          "file_url": "https://github.com/tanmay-tiwari-20/startup-opportunity-digest/blob/e62c823f02506a1bb889841ccdef5063ca6e0d9f/collect-digest.mjs",
+          "excerpt": "import { XMLParser } from 'fast-xml-parser';\nconst parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_', removeNSPrefix: true, processEntities: true, htmlEntities: true });"
+        }
+      ]
+    },
+    {
+      "name": "Pino",
+      "repositories": ["startup-opportunity-digest"],
+      "evidence": [
+        {
+          "repository": "startup-opportunity-digest",
+          "path": "relay.mjs",
+          "blob_sha": "e80a0e613070742dc33cd8a3ecbbc82b830afc19",
+          "url": "https://api.github.com/repos/tanmay-tiwari-20/startup-opportunity-digest/git/blobs/e80a0e613070742dc33cd8a3ecbbc82b830afc19",
+          "file_url": "https://github.com/tanmay-tiwari-20/startup-opportunity-digest/blob/e62c823f02506a1bb889841ccdef5063ca6e0d9f/relay.mjs",
+          "excerpt": "import pino from 'pino';\nconst logger = pino({ level: 'silent' });"
         }
       ]
     }

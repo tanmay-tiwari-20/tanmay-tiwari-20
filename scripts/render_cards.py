@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Animated, responsive GitHub artwork. Embedded assets; no dependencies.
-
-Missing activity data shows a decorative build loop, never invented stats.
-"""
+"""Render animated, responsive GitHub artwork with embedded assets."""
 from __future__ import annotations
 import argparse
 import base64
@@ -16,6 +13,8 @@ import re
 import tempfile
 import xml.etree.ElementTree as ET
 from fetch_contributions import summarize
+from fetch_monthly_commits import COMMITS_PATH, SOURCE as COMMIT_SOURCE, month_windows
+from fetch_profile_views import VIEWS_PATH, load_profile_views
 from render_analytics import build_analytics
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -144,8 +143,24 @@ def portrait_scene(a,x,y,w,h):
     return a.group(body,x,y)
 
 
-def hero(profile,static=False,theme='light',mobile=False):
+def hero_views(a, x, y, views):
+    number = f'{views:,}'
+    number_size = 17 if len(number) <= 10 else 13
+    number_width = max(28, len(number) * number_size * 0.65)
+    body = a.rect(x, y, 174 + number_width, 48, 'panel', 15, 'line')
+    body += a.circle(x + 24, y + 24, 14, 'soft')
+    body += a.group(a.path('M0 6C3 2 7 0 11 0S19 2 22 6C19 10 15 12 11 12S3 10 0 6Z', 'red', 1.5), x + 13, y + 18)
+    body += a.circle(x + 24, y + 24, 2.6, 'red')
+    body += a.text(x + 47, y + 29, 'Profile views', 14, 'muted', 600)
+    body += a.path(f'M{x + 148} {y + 11}V{y + 37}', 'line', 1)
+    body += a.text(x + 160, y + 30, number, number_size, 'red', 600)
+    return body
+
+
+def hero(profile,static=False,theme='light',mobile=False,*,views=None):
     a=Art(theme)
+    view_description = f' {views:,} profile views.' if views is not None else ''
+    description = f"Full-stack developer from India. {profile['tagline']}{view_description}"
     if mobile:
         body=a.label(28,35,'@'+profile['username'].upper(),'red')+a.circle(445,31,4,'mint','class="breathe"')
         body+=a.path('M28 54H452','line',1)
@@ -153,8 +168,10 @@ def hero(profile,static=False,theme='light',mobile=False):
         body+=a.text(22,205,profile['last_name'],86,'red',600,extra='letter-spacing="-4"')
         body+=a.text(29,247,profile['role'],21,weight=600)+a.text(29,278,'Ideas into experiences.',16,'muted')
         body+=portrait_scene(a,54,298,374,362)
-        body+=a.path('M29 680H451','line',1)+a.label(29,713,'CREATIVE CODE / HUMAN CONNECTIONS')+a.arrow(428,695,'red')
-        return a.finish(profile['name'],profile['tagline']+' Supplied portrait. Open to collaboration.',480,734,body,static)
+        body+=a.path('M29 680H451','line',1)+a.arrow(428,706,'red')
+        if views is not None:
+            body += hero_views(a, 29, 692, views)
+        return a.finish(profile['name'],description,480,754,body,static)
     body=a.circle(785,205,247,'url(#halo)')+a.label(36,40,'@'+profile['username'].upper(),'red')
     body+=a.circle(731,36,4,'mint','class="breathe"')+a.text(744,41,'Open to collaboration',12,'muted')+a.path('M36 62H924','line',1)
     body+=a.text(31,176,profile['first_name'],93,weight=600,extra='letter-spacing="-4"')
@@ -163,19 +180,11 @@ def hero(profile,static=False,theme='light',mobile=False):
     body+=a.pill(37,392,'REAL-TIME APPS','red',138)+a.pill(185,392,'CREATIVE CODE','violet',140)
     body+=a.path('M440 344C513 347 505 206 565 220M552 208L566 220L551 227','red',1.8,extra=a.flow(6,5))
     body+=portrait_scene(a,558,86,377,372)
-    body+=a.path('M36 481H924','line',1)+a.label(37,518,'DESIGN / BUILD / SHIP')
+    body+=a.path('M36 481H924','line',1)
+    if views is not None:
+        body += hero_views(a, 36, 494, views)
     body+=a.text(675,520,'BASED IN INDIA',10,'muted',600,extra='letter-spacing="1.8"')+a.arrow(900,502,'red')
-    body+=a.path('M36 536H330','red',2,extra=a.flow(42,20,7,20)+' opacity=".65"')
-    return a.finish(profile['name']+' / Full Stack Developer',profile['tagline']+' Based in India, open to collaboration. Portrait and coral editorial styling inspired by his portfolio.',960,558,body,static)
-
-
-def profile_views_icon(theme='light'):
-    """A small companion to the hosted counter; the count stays a live image."""
-    a=Art(theme)
-    body=a.rect(.5,.5,31,31,'panel',10,'line')
-    body+=a.path('M5 16C7.7 11.5 11.3 9 16 9S24.3 11.5 27 16C24.3 20.5 20.7 23 16 23S7.7 20.5 5 16Z','red',1.6)
-    body+=a.circle(16,16,3,'none',f'stroke="{a.t["red"]}" stroke-width="1.6"')
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Profile views" data-theme="{theme}">{body}</svg>\n'
+    return a.finish(profile['name'],description,960,558,body,static)
 
 
 def build_loop(static=False,theme='light'):
@@ -217,25 +226,38 @@ def heatmap(data,static=False,theme='light',mobile=False):
     return a.finish('GitHub activity',f'{data["total"]} contributions over 365 days ending {data["as_of"]}. Daily counts are exact public GitHub data.',960,304,body,static)
 
 
-def activity(data,static=False,theme='light',mobile=False):
-    if data is None:return build_loop(static,theme)
-    a=Art(theme);w,h=(480,454) if mobile else (960,391)
-    body=a.label(30,32,'THE YEAR IN MOTION','red')+a.text(28,77,'Small steps. Real progress.',24 if mobile else 32,weight=600)
-    months=data['months'];maximum=max(m['count'] for m in months) or 1
-    left,right,top,bottom=(34,446,131,247) if mobile else (44,916,115,247)
-    for i in range(3):body+=a.path(f'M{left} {top+i*(bottom-top)/2}H{right}','line',1,extra='stroke-dasharray="3 8"')
-    points=[(left+i*(right-left)/max(1,len(months)-1),bottom-m['count']/maximum*(bottom-top)) for i,m in enumerate(months)]
-    d='M'+'L'.join(f'{x:.2f} {y:.2f}' for x,y in points)
-    body+=a.path(d+f'L{right} {bottom}H{left}Z','none',0,'url(#area)')+a.path(d,'url(#spectrum)',3,extra='class="draw"')
-    for i,(x,y) in enumerate(points):
-        m=date.fromisoformat(months[i]['month']+'-01')
-        body+=a.circle(round(x,2),round(y,2),3.5,'red')+a.text(round(x,2),271,m.strftime('%b'),8 if mobile else 10,'muted',extra='text-anchor="middle"')
-        body+=a.text(round(x,2),round(y-12,2),months[i]['count'],9,'muted',extra='text-anchor="middle"')
-    body+=a.text(30 if mobile else 44,298,'Rolling year · first and last months are partial',9,'muted')
-    for i,(value,caption,color) in enumerate(((data['current_streak'],'DAY STREAK','blue'),(data['active_days'],'ACTIVE DAYS','violet'),(data['longest_streak'],'LONGEST STREAK','mint'),(data['best_day']['count'],'BEST DAY (COUNT)','red'))):
-        x,y=(30+(i%2)*225,344+(i//2)*72) if mobile else (44+i*225,343)
-        body+=a.text(x,y,str(value),30,color,600)+a.text(x+63 if mobile else x,y+1 if mobile else y+25,caption,9,'muted',600)
-    return a.finish('Monthly activity',f'Monthly contribution totals. Longest streak {data["longest_streak"]}; best day {data["best_day"]["date"]}: {data["best_day"]["count"]} contributions.',w,h,body,static)
+def activity(data, static=False, theme='light', mobile=False):
+    a = Art(theme)
+    w, h = (480, 364) if mobile else (960, 385)
+    months = data['months']
+    total = sum(month['count'] for month in months)
+    body = a.label(30, 34, 'GITHUB ACTIVITY / LAST 12 MONTHS', 'red')
+    body += a.text(28, 83, 'Monthly commits', 30 if mobile else 36, weight=600)
+    body += a.text(30, 109, 'Public commits indexed by GitHub', 13, 'muted')
+    total_x, total_y = (30, 151) if mobile else (928, 83)
+    body += a.text(total_x, total_y, f'{total:,} commits', 21 if mobile else 26, 'red', 600,
+                   '' if mobile else 'text-anchor="end"')
+
+    left, right, top, bottom = (35, 445, 190, 280) if mobile else (43, 917, 151, 290)
+    maximum = max(month['count'] for month in months) or 1
+    for i in range(3):
+        y = top + i * (bottom-top)/2
+        body += a.path(f'M{left} {y}H{right}', 'line', 1, extra='stroke-dasharray="3 8"')
+    points = [(left + i * (right-left)/(len(months)-1), bottom - month['count']/maximum * (bottom-top))
+              for i, month in enumerate(months)]
+    line = 'M' + 'L'.join(f'{x:.2f} {y:.2f}' for x, y in points)
+    body += a.path(line + f'L{right} {bottom}H{left}Z', 'none', 0, 'url(#area)')
+    body += a.path(line, 'url(#spectrum)', 3)
+    for month, (x, y) in zip(months, points):
+        label = calendar.month_abbr[int(month['month'][5:7])]
+        title = escape(f'{month["month"]}: {month["count"]:,} commits')
+        body += f'<g><title>{title}</title>' + a.circle(round(x, 2), round(y, 2), 3.5, 'red') + '</g>'
+        body += a.text(round(x, 2), bottom+23, label, 12, 'muted', extra='text-anchor="middle"')
+        body += a.text(round(x, 2), round(y-12, 2), month['count'], 11, 'ink', extra='text-anchor="middle"')
+    body += a.text(30, h-26, f'Updated {data["as_of"]} · Current month to date', 12, 'muted')
+    description = f'{total:,} public commits through {data["as_of"]}. '
+    description += '. '.join(f'{month["month"]}: {month["count"]:,}' for month in months)
+    return a.finish('Monthly commits', description, w, h, body, static)
 
 
 def tile(kind,static=False,theme='light'):
@@ -319,20 +341,6 @@ def social_icon(a,kind,x,y,color='red',scale=1):
     return f'<g transform="translate({x} {y}) scale({scale})">'+a.path(paths[kind],color,2)+'</g>'
 
 
-def connect(static=False,theme='light',mobile=False):
-    a=Art(theme);w=480 if mobile else 960
-    body=a.label(30,34,'FIND ME / AROUND THE INTERNET','red')
-    body+=a.text(28,83,'Let’s connect.',34 if mobile else 40,weight=600,extra='letter-spacing="-1.5"')
-    if not mobile:
-        body+=a.path('M404 64C527 1 610 120 786 53','line',1.5)
-        body+=a.path('M404 64C527 1 610 120 786 53','red',2,extra=a.flow(14,26))
-        for i,(x,y,col) in enumerate(((481,44,'red'),(624,69,'violet'),(767,59,'blue'))):
-            body+=a.circle(x,y,5,col,'class="breathe"')
-        body+=a.arrow(900,54,'red',22)
-    else:body+=a.arrow(425,61,'red',22)
-    return a.finish('Find Tanmay online','Open my portfolio, LinkedIn, Instagram, GitHub or email using the individual links below.',w,111,body,static)
-
-
 def social_card(kind,profile,static=False,theme='light',mobile=False):
     a=Art(theme)
     if kind=='portfolio':
@@ -363,7 +371,7 @@ def social_card(kind,profile,static=False,theme='light',mobile=False):
 
 
 def build_social(profile,static=False,theme='light'):
-    cards={'connect.svg':connect(static,theme),'connect-mobile.svg':connect(static,theme,True)}
+    cards={}
     for kind in ('portfolio','linkedin','instagram','github','email'):
         cards['social-'+kind+'.svg']=social_card(kind,profile,static,theme)
     cards['social-portfolio-mobile.svg']=social_card('portfolio',profile,static,theme,True)
@@ -398,21 +406,36 @@ def load_activity(path,username):
     return derived
 
 
-def build_cards(profile,data,static=False,theme='light'):
+def load_monthly_commits(path, username):
+    if not path.exists():
+        return None
+    payload = json.loads(path.read_text(encoding='utf-8'))
+    if payload['username'] != username or payload['source'] != COMMIT_SOURCE:
+        raise ValueError('Monthly commit data must match the profile and its GitHub source')
+    months = payload['months']
+    expected = [start.strftime('%Y-%m') for start, _ in month_windows(date.fromisoformat(payload['as_of']))]
+    if [month['month'] for month in months] != expected:
+        raise ValueError('Monthly commit data must contain 12 consecutive months through the reporting date')
+    if any(type(month['count']) is not int or month['count'] < 0 for month in months):
+        raise ValueError('Monthly commit counts must be nonnegative integers')
+    return payload
+
+
+def build_cards(profile,data,static=False,theme='light',*,views=None,commits=None):
     if theme not in THEMES:raise ValueError('Unknown theme')
     metrics=json.loads((ROOT/'data/repository-metrics.json').read_text(encoding='utf-8'))
     technology_path=ROOT/'data/technologies.json'
     technologies=json.loads(technology_path.read_text(encoding='utf-8')) if technology_path.exists() else None
     if metrics['username']!=profile['username'] or (technologies and technologies['username']!=profile['username']):raise ValueError('Repository metrics belong to another account')
-    cards={'hero.svg':hero(profile,static,theme),'hero-mobile.svg':hero(profile,static,theme,True),'footer.svg':footer(profile,static,theme),'footer-mobile.svg':footer(profile,static,theme,True)}
-    cards['profile-views-icon.svg']=profile_views_icon(theme)
+    cards={'hero.svg':hero(profile,static,theme,views=views),'hero-mobile.svg':hero(profile,static,theme,True,views=views),'footer.svg':footer(profile,static,theme),'footer-mobile.svg':footer(profile,static,theme,True)}
     cards.update(build_social(profile,static,theme))
     cards.update(build_analytics(profile,metrics,technologies,Art,static,theme))
     if data is not None:
         cards['heatmap.svg']=heatmap(data,static,theme)
         cards['heatmap-mobile.svg']=heatmap(data,static,theme,True)
-        cards['activity.svg']=activity(data,static,theme)
-        cards['activity-mobile.svg']=activity(data,static,theme,True)
+    if commits is not None:
+        cards['activity.svg']=activity(commits,static,theme)
+        cards['activity-mobile.svg']=activity(commits,static,theme,True)
     for name,value in cards.items():
         ET.fromstring(value)
         if '<script' in value or '<foreignObject' in value or re.search(r'href="(?!data:image/png;base64,)',value):raise ValueError('Unexpected active or external content in '+name)
@@ -423,13 +446,17 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--profile',type=Path,default=ROOT/'data/profile.json')
     parser.add_argument('--data',type=Path,default=ROOT/'data/contributions.json')
+    parser.add_argument('--commits',type=Path,default=COMMITS_PATH)
+    parser.add_argument('--views',type=Path,default=VIEWS_PATH)
     parser.add_argument('--output',type=Path)
     parser.add_argument('--theme',choices=('light','dark','both'),default='both')
     parser.add_argument('--static',action='store_true',default=os.environ.get('STATIC')=='1')
     args=parser.parse_args();output=args.output or ROOT/('work/static-cards' if args.static else 'cards')
     profile=json.loads(args.profile.read_text(encoding='utf-8'));data=load_activity(args.data,profile['username'])
+    views=load_profile_views(args.views,profile['username'])
+    commits=load_monthly_commits(args.commits,profile['username'])
     themes=THEMES if args.theme=='both' else (args.theme,)
-    generated={theme:build_cards(profile,data,args.static,theme) for theme in themes}
+    generated={theme:build_cards(profile,data,args.static,theme,views=views,commits=commits) for theme in themes}
     previous_names=set()
     manifest_path=ROOT/'data/card-manifest.json'
     if not args.static and args.output is None and args.theme=='both' and manifest_path.exists():
@@ -448,7 +475,7 @@ def main():
             if re.fullmatch(r'[a-z0-9-]+\.svg',name):
                 for theme in themes:
                     (output/theme/name).unlink(missing_ok=True)
-    print(f'Rendered {sum(map(len,generated.values()))} graphics: {", ".join(generated)}. Repository analytics included; contribution calendar {"included" if data else "unavailable and omitted"}.')
+    print(f'Rendered {sum(map(len,generated.values()))} graphics: {", ".join(generated)}.')
 
 
 if __name__=='__main__':main()

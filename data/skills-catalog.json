@@ -177,6 +177,19 @@
       "language_names": []
     },
     {
+      "name": "C#",
+      "group": "languages",
+      "logo": "csharp.svg",
+      "color": "#68217A",
+      "icon_source": "https://github.com/devicons/devicon/blob/v2.17.0/icons/csharp/csharp-original.svg",
+      "technology_names": [],
+      "supporting_technologies": [],
+      "source_skills": [],
+      "language_names": [
+        "C#"
+      ]
+    },
+    {
       "name": "React",
       "group": "interface",
       "logo": "react.svg",
@@ -545,6 +558,23 @@
       "language_names": []
     },
     {
+      "name": ".NET / WPF",
+      "group": "interface",
+      "logo": "dotnet.svg",
+      "color": "#512BD4",
+      "icon_source": "https://cdn.jsdelivr.net/npm/simple-icons@16.37.0/icons/dotnet.svg",
+      "technology_names": [],
+      "supporting_technologies": [
+        "System.Management"
+      ],
+      "source_skills": [
+        ".NET / WPF"
+      ],
+      "language_names": [
+        "XAML"
+      ]
+    },
+    {
       "name": "GSAP",
       "group": "creative",
       "logo": "gsap.svg",
@@ -815,6 +845,21 @@
       "language_names": []
     },
     {
+      "name": "Pino",
+      "group": "backend",
+      "logo": "pino.svg",
+      "color": "#687634",
+      "icon_source": "https://cdn.jsdelivr.net/npm/simple-icons@16.37.0/icons/pino.svg",
+      "technology_names": [
+        "Pino"
+      ],
+      "supporting_technologies": [],
+      "source_skills": [
+        "Pino"
+      ],
+      "language_names": []
+    },
+    {
       "name": "MongoDB",
       "group": "data",
       "logo": "mongodb.svg",
@@ -938,6 +983,36 @@
       "language_names": []
     },
     {
+      "name": "Cheerio",
+      "group": "data",
+      "logo": "cheerio.svg",
+      "color": "#E88C1F",
+      "icon_source": "https://cdn.jsdelivr.net/npm/simple-icons@16.37.0/icons/cheerio.svg",
+      "technology_names": [
+        "Cheerio"
+      ],
+      "supporting_technologies": [],
+      "source_skills": [
+        "Cheerio"
+      ],
+      "language_names": []
+    },
+    {
+      "name": "fast-xml-parser",
+      "group": "data",
+      "logo": "fastxmlparser.svg",
+      "color": "#BA225D",
+      "icon_source": "https://github.com/NaturalIntelligence/fast-xml-parser/blob/master/static/img/fxp_logo.png",
+      "technology_names": [
+        "fast-xml-parser"
+      ],
+      "supporting_technologies": [],
+      "source_skills": [
+        "fast-xml-parser"
+      ],
+      "language_names": []
+    },
+    {
       "name": "Cloudinary",
       "group": "platforms",
       "logo": "cloudinary.svg",
@@ -1043,6 +1118,74 @@
       "supporting_technologies": [],
       "source_skills": [],
       "language_names": []
+    },
+    {
+      "name": "Ollama",
+      "group": "platforms",
+      "logo": "ollama.svg",
+      "color": "#000000",
+      "icon_source": "https://cdn.jsdelivr.net/npm/simple-icons@16.37.0/icons/ollama.svg",
+      "technology_names": [],
+      "supporting_technologies": [],
+      "source_skills": [
+        "Ollama"
+      ],
+      "language_names": []
+    },
+    {
+      "name": "Open-Meteo",
+      "group": "platforms",
+      "logo": "openmeteo.svg",
+      "color": "#2284BF",
+      "icon_source": "https://open-meteo.com/favicon.ico",
+      "technology_names": [],
+      "supporting_technologies": [],
+      "source_skills": [
+        "Open-Meteo"
+      ],
+      "language_names": []
+    },
+    {
+      "name": "CrazyGames SDK",
+      "group": "platforms",
+      "logo": "crazygames.svg",
+      "color": "#4C74F9",
+      "icon_source": "https://docs.crazygames.com/img/favicon.png",
+      "technology_names": [],
+      "supporting_technologies": [],
+      "source_skills": [
+        "CrazyGames SDK"
+      ],
+      "language_names": []
+    },
+    {
+      "name": "Instagram Embeds",
+      "group": "platforms",
+      "logo": "instagram.svg",
+      "color": "#E4405F",
+      "icon_source": "https://cdn.jsdelivr.net/npm/simple-icons@16.37.0/icons/instagram.svg",
+      "technology_names": [],
+      "supporting_technologies": [],
+      "source_skills": [
+        "Instagram Embeds"
+      ],
+      "language_names": []
+    },
+    {
+      "name": "Baileys",
+      "group": "platforms",
+      "logo": "baileys.svg",
+      "color": "#37335C",
+      "icon_source": "https://github.com/WhiskeySockets/Baileys/blob/master/Media/logo.png",
+      "technology_names": [
+        "Baileys"
+      ],
+      "supporting_technologies": [],
+      "source_skills": [
+        "Baileys"
+      ],
+      "language_names": [],
+      "logo_background": "light"
     },
     {
       "name": "npm",
@@ -1247,6 +1390,60 @@
       ],
       "supporting_technologies": [],
       "source_skills": [],
+      "language_names": []
+    },
+    {
+      "name": "PowerShell",
+      "group": "tools",
+      "logo": "powershell.svg",
+      "color": "#1E2A3A",
+      "icon_source": "https://github.com/devicons/devicon/blob/v2.17.0/icons/powershell/powershell-original.svg",
+      "technology_names": [],
+      "supporting_technologies": [],
+      "source_skills": [],
+      "language_names": [
+        "PowerShell"
+      ]
+    },
+    {
+      "name": "GitHub Actions",
+      "group": "tools",
+      "logo": "githubactions.svg",
+      "color": "#2088FF",
+      "icon_source": "https://cdn.jsdelivr.net/npm/simple-icons@16.37.0/icons/githubactions.svg",
+      "technology_names": [],
+      "supporting_technologies": [],
+      "source_skills": [
+        "GitHub Actions"
+      ],
+      "language_names": []
+    },
+    {
+      "name": "Inno Setup",
+      "group": "tools",
+      "logo": "innosetup.svg",
+      "color": "#0068C9",
+      "icon_source": "https://jrsoftware.org/favicon.svg",
+      "technology_names": [],
+      "supporting_technologies": [],
+      "source_skills": [
+        "Inno Setup"
+      ],
+      "language_names": []
+    },
+    {
+      "name": "Playwright",
+      "group": "tools",
+      "logo": "playwright.svg",
+      "color": "#2EAD33",
+      "icon_source": "https://github.com/devicons/devicon/blob/v2.17.0/icons/playwright/playwright-original.svg",
+      "technology_names": [
+        "Playwright"
+      ],
+      "supporting_technologies": [],
+      "source_skills": [
+        "Playwright"
+      ],
       "language_names": []
     },
     {

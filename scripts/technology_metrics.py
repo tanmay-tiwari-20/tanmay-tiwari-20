@@ -12,6 +12,7 @@ import json
 import re
 import tomllib
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 
 
 EXCLUDED_DIRECTORIES = frozenset({
@@ -25,6 +26,7 @@ LANGUAGE_EXTENSIONS = {
     '.less': 'Less', '.py': 'Python', '.ipynb': 'Jupyter Notebook', '.ejs': 'EJS',
     '.sh': 'Shell', '.bash': 'Shell', '.ps1': 'PowerShell', '.psm1': 'PowerShell',
     '.c': 'C', '.cpp': 'C++', '.cc': 'C++', '.cxx': 'C++', '.hpp': 'C++',
+    '.cs': 'C#', '.xaml': 'XAML',
     '.java': 'Java', '.go': 'Go', '.rs': 'Rust', '.rb': 'Ruby', '.php': 'PHP',
     '.sql': 'SQL', '.sol': 'Solidity', '.vue': 'Vue', '.svelte': 'Svelte',
     '.swift': 'Swift', '.kt': 'Kotlin', '.kts': 'Kotlin', '.dart': 'Dart',
@@ -44,6 +46,7 @@ FAMILIES = [
     ('Redux', 'State management', {'@reduxjs/toolkit', 'react-redux', 'redux'}),
     ('TypeChain', 'Web3 tooling', {'typechain', '@typechain/ethers-v6', '@typechain/hardhat'}),
     ('Drizzle', 'Database', {'drizzle-kit', 'drizzle-orm'}),
+    ('Playwright', 'Browser testing', {'playwright', 'playwright-core', '@playwright/test'}),
 ]
 NAMES = {
     'next': ('Next.js', 'Web framework'),
@@ -109,6 +112,11 @@ NAMES = {
     '@emailjs/browser': ('EmailJS', 'Email'),
     'resend': ('Resend', 'Email'),
     'nodemailer': ('Nodemailer', 'Email'),
+    '@whiskeysockets/baileys': ('Baileys', 'Messaging'),
+    'cheerio': ('Cheerio', 'HTML parsing'),
+    'fast-xml-parser': ('fast-xml-parser', 'XML parsing'),
+    'pino': ('Pino', 'Logging'),
+    'nuget:system.management': ('System.Management', 'Windows management'),
     '@google/generative-ai': ('Google Generative AI SDK', 'AI'),
     'pdfjs-dist': ('PDF.js', 'Documents'),
     'vitest': ('Vitest', 'Testing'),
@@ -158,7 +166,8 @@ def canonical_package(package):
     ):
         if package.startswith(prefix):
             return name, category
-    return NAMES.get(package, (package, 'Library'))
+    lookup = package.casefold() if package.startswith('nuget:') else package
+    return NAMES.get(lookup, (package, 'NuGet library' if package.startswith('nuget:') else 'Library'))
 
 
 def is_first_party_path(path):
@@ -187,8 +196,9 @@ def python_requirement(value):
 
 def manifest_dependencies(manifest):
     path, content = manifest['path'], manifest['content']
+    filename = PurePosixPath(path).name.lower()
     result = []
-    if PurePosixPath(path).name == 'package.json':
+    if filename == 'package.json':
         data = json.loads(content)
         for section in ('dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'):
             values = data.get(section, {})
@@ -198,7 +208,14 @@ def manifest_dependencies(manifest):
                 if not isinstance(package, str) or not isinstance(version, str):
                     raise ValueError(f'{path}: invalid dependency declaration')
                 result.append({'package': package, 'section': section, 'version': version})
-    elif PurePosixPath(path).name == 'pyproject.toml':
+    elif filename.endswith('.csproj'):
+        project = ElementTree.fromstring(content)
+        for reference in project.findall('.//{*}PackageReference'):
+            package = reference.get('Include')
+            if package:
+                version = reference.get('Version') or reference.findtext('{*}Version') or ''
+                result.append({'package': 'nuget:' + package, 'section': 'PackageReference', 'version': version})
+    elif filename == 'pyproject.toml':
         data = tomllib.loads(content)
         project = data.get('project', {})
         groups = [('project.dependencies', project.get('dependencies', []))]
@@ -334,7 +351,7 @@ def aggregate_technologies(raw, metrics):
     rows = finalize(technologies)
     return {
         'username': metrics['username'], 'as_of': metrics['as_of'],
-        'scope': 'Current default branches of public non-fork repositories, excluding the profile repository. Explicit package dependencies, devDependencies, optionalDependencies and peerDependencies; plus script/stylesheet CDN references in root or one-level HTML only where no package/Python manifest exists.',
+        'scope': 'Current default branches of public non-fork repositories, excluding the profile repository. Explicit npm and Python dependencies, NuGet project references, and script/stylesheet CDN references in root or one-level HTML for repositories without supported manifests.',
         'percentage_basis': 'Repository coverage: repositories with each technology / all eligible repositories. Each technology counts once per repository. Categories overlap; percentages do not sum to 100. These are declared dependencies and references, not proficiency, runtime adoption, code bytes or complete historical usage.',
         'repository_count': denominator,
         'scanned_repositories': len(records),
