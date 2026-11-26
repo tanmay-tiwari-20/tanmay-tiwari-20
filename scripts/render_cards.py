@@ -469,7 +469,7 @@ def main():
             temp.replace(destination/name)
     if not args.static and args.output is None and args.theme=='both':
         manifest={'themes':['light','dark'],'cards':sorted(generated['light'])}
-        manifest_path.write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
+        manifest_path.write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8',newline='\n')
         # Retire only known generated cards from the previous manifest.
         for name in previous_names-set(manifest['cards']):
             if re.fullmatch(r'[a-z0-9-]+\.svg',name):
