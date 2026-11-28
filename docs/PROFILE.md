@@ -115,7 +115,7 @@ To refresh the separate heatmap manually, run `python scripts/fetch_contribution
 
 ## Publish and maintain
 
-The **Refresh profile graphs** workflow runs daily at **6:47 AM IST** on the default branch. It also runs when the workflow file changes on `main`. Use **Actions → Refresh profile graphs → Run workflow** for an on-demand refresh. The workflow uses GitHub's built-in token to fetch data, regenerate cards, and push changed assets back to the profile repository. A failed GitHub fetch leaves the published charts at their previous snapshot. A Komarev failure retains the last view total while the graphs refresh. [Workflow source](../.github/workflows/refresh-profile.yml)
+The **Refresh profile graphs** workflow runs daily at **6:47 AM IST** on the default branch. It also runs when the workflow file changes on `main`. Use **Actions → Refresh profile graphs → Run workflow** for an on-demand refresh. The workflow uses GitHub's built-in token to fetch data, regenerate cards, and push changed assets back to the profile repository. If repository metadata is unavailable, publishing pauses. If GitHub commit search or Komarev is unavailable, the workflow keeps the last verified values for that source and publishes the other updates. [Workflow source](../.github/workflows/refresh-profile.yml)
 
 The renderers validate complete evidence accounting, authentic local logo availability, SVG content, and README asset references. Check the generated profile with:
 

@@ -7,6 +7,7 @@ import argparse
 from calendar import monthrange
 from datetime import date, datetime
 from pathlib import Path
+import time
 from urllib.parse import urlencode
 
 from fetch_contributions import write_json_atomic
@@ -37,9 +38,14 @@ def fetch_months(client: GitHubClient, username: str, as_of: date) -> dict:
         span = f"{start}T00:00:00+05:30..{end}T23:59:59+05:30"
         query = f"author:{username} is:public author-date:{span}"
         # total_count describes the query result, so we do not page through commits.
-        result = client.get_json("/search/commits?" + urlencode({"q": query, "per_page": 1}))
-        count = result.get("total_count")
+        path = "/search/commits?" + urlencode({"q": query, "per_page": 1})
         month = start.strftime("%Y-%m")
+        for attempt in range(3):
+            result = client.get_json(path)
+            if result.get("incomplete_results") is not True or attempt == 2:
+                break
+            time.sleep(2 ** (attempt + 1))
+        count = result.get("total_count")
         if result.get("incomplete_results") is not False or type(count) is not int or count < 0:
             raise ValueError(f"GitHub did not return a complete commit count for {month}")
         months.append({"month": month, "count": count})

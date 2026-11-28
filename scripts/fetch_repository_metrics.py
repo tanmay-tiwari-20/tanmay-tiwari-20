@@ -74,19 +74,25 @@ class GitHubClient:
                     message = str(json.loads(exc.read(4096)).get("message", ""))
                 except (ValueError, UnicodeDecodeError):
                     pass
-                if exc.code in (403, 429) and exc.headers.get("X-RateLimit-Remaining") == "0" and attempt < 2:
+                delay = None
+                if exc.code in (403, 429):
+                    retry_after = exc.headers.get("Retry-After", "")
                     reset = exc.headers.get("X-RateLimit-Reset", "")
-                    if reset.isdecimal():
+                    if retry_after.isdecimal():
+                        delay = max(1, int(retry_after))
+                    elif exc.headers.get("X-RateLimit-Remaining") == "0" and reset.isdecimal():
                         delay = max(1, int(reset) - time.time() + 1)
-                        if delay <= 65:
-                            time.sleep(delay)
-                            continue
-                if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                    elif exc.code == 429 or "rate limit" in message.lower():
+                        delay = 60
+                elif exc.code in (500, 502, 503, 504):
+                    delay = 2 ** attempt
+                if attempt == 2 or delay is None or delay > 65:
                     raise GitHubAPIError(exc.code, message) from None
             except (URLError, TimeoutError):
                 if attempt == 2:
                     raise RuntimeError("GitHub API connection failed; existing audit retained") from None
-            time.sleep(2 ** attempt)
+                delay = 2 ** attempt
+            time.sleep(delay)
         raise RuntimeError("GitHub API request failed")
 
 

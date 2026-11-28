@@ -27,12 +27,23 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch repository languages and monthly commits
+      - name: Fetch repository languages
         env:
           GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/fetch_repository_metrics.py --metadata-only
+
+      - name: Fetch monthly commits
+        timeout-minutes: 4
+        continue-on-error: true
+        id: monthly_commits
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/fetch_monthly_commits.py
+
+      - name: Report stale monthly commit data
+        if: steps.monthly_commits.outcome == 'failure'
         run: |
-          python scripts/fetch_repository_metrics.py --metadata-only
-          python scripts/fetch_monthly_commits.py
+          echo '::warning::Commit search failed. Publishing with the last verified monthly commit counts.'
 
       - name: Fetch profile views
         continue-on-error: true
