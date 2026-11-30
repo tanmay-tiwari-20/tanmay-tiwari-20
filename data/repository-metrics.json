@@ -1,6 +1,6 @@
 {
   "username": "tanmay-tiwari-20",
-  "as_of": "2026-11-29",
+  "as_of": "2026-11-30",
   "scope": "public non-fork repositories, excluding profile repo",
   "repository_count": 49,
   "stars": 7,
@@ -43,8 +43,8 @@
     },
     {
       "name": "TypeScript",
-      "repository_count": 11,
-      "percent": 22.45,
+      "repository_count": 12,
+      "percent": 24.49,
       "repository_names": [
         "4th-Dimension",
         "Baithak",
@@ -56,6 +56,7 @@
         "Samyoj",
         "Strot",
         "Unoverse",
+        "vivid",
         "Wastify"
       ]
     },
@@ -74,13 +75,12 @@
     },
     {
       "name": "CSS",
-      "repository_count": 5,
-      "percent": 10.2,
+      "repository_count": 4,
+      "percent": 8.16,
       "repository_names": [
         "GSAP",
         "obys-agency",
         "premier",
-        "vivid",
         "Zentry"
       ]
     },
@@ -811,7 +811,7 @@
       "stargazers_count": 1,
       "forks_count": 0,
       "created_at": "2026-10-18T17:40:47Z",
-      "pushed_at": "2026-11-28T10:55:16Z",
+      "pushed_at": "2026-11-30T09:32:45Z",
       "visibility": "public",
       "primary_language": "TypeScript",
       "languages": null,
@@ -1134,9 +1134,9 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "created_at": "2026-11-16T08:34:30Z",
-      "pushed_at": "2026-11-25T16:37:58Z",
+      "pushed_at": "2026-11-29T20:48:11Z",
       "visibility": "public",
-      "primary_language": "CSS",
+      "primary_language": "TypeScript",
       "languages": null,
       "language_bytes_available": false,
       "sources": [
