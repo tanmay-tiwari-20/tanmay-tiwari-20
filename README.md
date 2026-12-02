@@ -8,7 +8,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./cards/dark/hero-mobile.svg" />
   <source media="(max-width: 600px)" srcset="./cards/light/hero-mobile.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./cards/dark/hero.svg" />
-  <img src="./cards/light/hero.svg" width="100%" alt="Tanmay Tiwari. Full-stack developer from India. I turn ideas into things you can use. 1,257 profile views." />
+  <img src="./cards/light/hero.svg" width="100%" alt="Tanmay Tiwari. Full-stack developer from India. I turn ideas into things you can use. 1,263 profile views." />
 </picture>
 </a>
 </p>
