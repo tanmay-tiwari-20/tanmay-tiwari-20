@@ -38,7 +38,7 @@ The README's visible tech section is one compact stack card showing 24 represent
 
 `data/card-manifest.json` is the authoritative list of assets produced by the latest renderer run. Its `cards` array contains logical SVG filenames, and its `themes` array contains `light` and `dark`. The README generator reads this manifest rather than scanning potentially obsolete files in the output folders.
 
-The README starts with the hero and its profile views counter, followed by a compact row of social pills, a short visible introduction, one compact tech-stack card, a collapsible full skill inventory, the primary-language and monthly-commit cards, and the contact footer. The narrative copy and links come from `data/profile.json`.
+The README starts with the hero and its profile views counter, followed by a compact row of social pills, a short visible introduction, one compact tech-stack card, a collapsible full skill inventory, and the primary-language and monthly-commit cards. The narrative copy and links come from `data/profile.json`.
 
 The social pills link to the portfolio, GitHub, LinkedIn, X, Instagram, and email. Each pill is a small self-contained SVG linked directly to its destination. They use the system UI font so the whole row stays a few kilobytes and wraps cleanly on narrow screens.
 

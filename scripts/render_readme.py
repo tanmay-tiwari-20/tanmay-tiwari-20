@@ -16,7 +16,7 @@ from fetch_profile_views import COUNTER_URL
 
 ROOT = Path(__file__).resolve().parents[1]
 SVG = "{http://www.w3.org/2000/svg}"
-REQUIRED = {"hero.svg", "languages.svg", "stack.svg", "activity.svg", "footer.svg"}
+REQUIRED = {"hero.svg", "languages.svg", "stack.svg", "activity.svg"}
 SOCIAL_ORDER = ("portfolio", "github", "linkedin", "x", "instagram", "email")
 SOCIAL = {f"social-{kind}.svg" for kind in SOCIAL_ORDER}
 PROFILE_TEXT_FIELDS = ("name", "first_name", "last_name", "role", "location", "tagline", "bio", "currently", "ask_me_about")
@@ -135,7 +135,6 @@ def render_readme(profile: dict, names: set[str], cards_root: Path) -> str:
     validate_profile(profile)
     links = profile["links"]
     portfolio = links["portfolio"]
-    email = links["email"]
 
     hero_alt = f"{profile['name']} — {profile['role']} from {profile['location']}. {profile['tagline']}"
     tracker = profile_views_pixel(profile["username"])
@@ -204,9 +203,6 @@ def render_readme(profile: dict, names: set[str], cards_root: Path) -> str:
         _, title, desc = svg_metadata(cards_root, name)
         alt = f"{title}. {desc}" if desc else title
         parts.append(picture(name, names, alt))
-
-    footer_alt = f"Have an idea? Let's build something together — email {email}."
-    parts.append(picture("footer", names, footer_alt, "mailto:" + email))
     return "\n\n".join(parts) + "\n"
 
 

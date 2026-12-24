@@ -171,14 +171,3 @@ The skill tiles show real tools found in my public projects. [Skill evidence and
   <img src="./cards/light/activity.svg" width="100%" alt="Monthly commits. 363 public commits through 2026-12-24. 2026-01: 0. 2026-02: 1. 2026-03: 20. 2026-04: 0. 2026-05: 0. 2026-06: 25. 2026-07: 55. 2026-08: 60. 2026-09: 17. 2026-10: 63. 2026-11: 107. 2026-12: 15" />
 </picture>
 </p>
-
-<p>
-<a href="mailto:workwithtakneekitanmay@gmail.com">
-<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./cards/dark/footer-mobile.svg" />
-  <source media="(max-width: 600px)" srcset="./cards/light/footer-mobile.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="./cards/dark/footer.svg" />
-  <img src="./cards/light/footer.svg" width="100%" alt="Have an idea? Let&#x27;s build something together — email workwithtakneekitanmay@gmail.com." />
-</picture>
-</a>
-</p>

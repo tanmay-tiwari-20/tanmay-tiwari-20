@@ -129,62 +129,108 @@ class Art:
 </svg>\n'''
 
 
-def portrait_scene(a,x,y,w,h):
-    body=a.rect(39,29,w-58,h-48,'soft',16)+a.rect(23,13,w-58,h-48,'url(#portrait)',16)
-    for offset in range(52,int(w-26),48):body+=a.path(f'M{offset} 14V{h-35}','#ffffff',.65,extra='opacity=".14"')
-    for offset in range(61,int(h-30),48):body+=a.path(f'M24 {offset}H{w-36}','#ffffff',.65,extra='opacity=".14"')
-    body+=a.circle(w/2,h/2-5,min(w,h)*.38,'none','stroke="#ffd2c4" stroke-width="1.4" opacity=".6"')
-    body+=a.circle(w/2,h/2-5,min(w,h)*.43,'none','stroke="#ffd2c4" stroke-width="1.4" stroke-dasharray="4 18" opacity=".7" class="orbit"')
-    body+=f'<image x="0" y="5" width="{w}" height="{h-9}" preserveAspectRatio="xMidYMax meet" href="data:image/webp;base64,{PHOTO}"/>'
-    # Small orbit details stay beyond the silhouette, keeping the subject intact.
-    body+=a.group(a.path('M-9 0H9M0 -9V9','yellow',2),w-13,30,'float')
-    body+=a.group(a.circle(0,0,7,'mint')+a.circle(0,0,13,'none',f'stroke="{a.t["mint"]}" opacity=".4"'),10,h-40,'float-slow')
-    return a.group(body,x,y)
+def dot_pattern(a, x, y, w, h, step=28):
+    return (f'<defs><pattern id="hero-dots" width="{step}" height="{step}" patternUnits="userSpaceOnUse">'
+            f'<circle cx="2" cy="2" r="1.2" fill="{a.color("line")}"/></pattern></defs>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#hero-dots)" opacity=".7"/>')
 
 
-def hero_views(a, x, y, views):
-    number = f'{views:,}'
-    number_size = 17 if len(number) <= 10 else 13
-    number_width = max(28, len(number) * number_size * 0.65)
-    body = a.rect(x, y, 174 + number_width, 48, 'panel', 15, 'line')
-    body += a.circle(x + 24, y + 24, 14, 'soft')
-    body += a.group(a.path('M0 6C3 2 7 0 11 0S19 2 22 6C19 10 15 12 11 12S3 10 0 6Z', 'red', 1.5), x + 13, y + 18)
-    body += a.circle(x + 24, y + 24, 2.6, 'red')
-    body += a.text(x + 47, y + 29, 'Profile views', 14, 'muted', 600)
-    body += a.path(f'M{x + 148} {y + 11}V{y + 37}', 'line', 1)
-    body += a.text(x + 160, y + 30, number, number_size, 'red', 600)
+def hero_portrait(a, x, y, w, h, radius=26):
+    body = (f'<defs><clipPath id="portrait-window"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}"/></clipPath></defs>'
+            f'<g clip-path="url(#portrait-window)">')
+    body += a.rect(x, y, w, h, 'url(#portrait)', 0)
+    for offset in range(26, int(w) - 6, 28):
+        body += a.path(f'M{x+offset} {y}V{y+h}', '#ffffff', .7, extra='opacity=".15"')
+    for offset in range(24, int(h) - 6, 28):
+        body += a.path(f'M{x} {y+offset}H{x+w}', '#ffffff', .7, extra='opacity=".15"')
+    cx, cy = x + w/2, y + h/2 - 2
+    body += a.circle(cx, cy, min(w, h)*.40, 'none', 'stroke="#ffd2c4" stroke-width="1.3" opacity=".55"')
+    body += a.circle(cx, cy, min(w, h)*.46, 'none', 'stroke="#ffd2c4" stroke-width="1.3" stroke-dasharray="4 18" opacity=".65" class="orbit"')
+    body += f'<image x="{x}" y="{y+2}" width="{w}" height="{h-2}" preserveAspectRatio="xMidYMax meet" href="data:image/webp;base64,{PHOTO}"/>'
+    body += '</g>'
+    body += f'<rect x="{x-2}" y="{y-2}" width="{w+4}" height="{h+4}" rx="{radius+2}" fill="none" stroke="url(#spectrum)" stroke-width="1.6" opacity=".55"/>'
     return body
 
 
-def hero(profile,static=False,theme='light',mobile=False,*,views=None):
-    a=Art(theme)
-    view_description = f' {views:,} profile views.' if views is not None else ''
-    description = f"{profile['role']} from {profile['location']}. {profile['tagline']}{view_description}"
-    display_last = profile['last_name'] + '.'
-    if mobile:
-        body=a.label(28,35,'@'+profile['username'].upper(),'red')+a.circle(445,31,4,'mint','class="breathe"')
-        body+=a.path('M28 54H452','line',1)
-        body+=a.text(25,124,profile['first_name'],63,weight=600,extra='letter-spacing="-3"')
-        body+=a.text(22,205,display_last,86,'red',600,extra='letter-spacing="-4"')
-        body+=a.text(29,247,profile['role'],21,weight=600)+a.text(29,278,profile['tagline'],16,'muted')
-        body+=portrait_scene(a,54,298,374,362)
-        body+=a.path('M29 680H451','line',1)+a.arrow(428,706,'red')
-        if views is not None:
-            body += hero_views(a, 29, 692, views)
-        return a.finish(profile['name'],description,480,754,body,static)
-    body=a.circle(785,205,247,'url(#halo)')+a.label(36,40,'@'+profile['username'].upper(),'red')
-    body+=a.circle(731,36,4,'mint','class="breathe"')+a.text(744,41,'Open to collaboration',12,'muted')+a.path('M36 62H924','line',1)
-    body+=a.text(31,176,profile['first_name'],93,weight=600,extra='letter-spacing="-4"')
-    body+=a.text(26,283,display_last,118,'red',600,extra='letter-spacing="-6"')
-    body+=a.text(37,332,profile['role'],23,weight=600)+a.text(37,365,profile['tagline'],15,'muted')
-    body+=a.pill(37,392,'REAL-TIME APPS','red',138)+a.pill(185,392,'CREATIVE CODE','violet',140)
-    body+=a.path('M440 344C513 347 505 206 565 220M552 208L566 220L551 227','red',1.8,extra=a.flow(6,5))
-    body+=portrait_scene(a,558,86,377,372)
-    body+=a.path('M36 481H924','line',1)
+def hero_chip(a, x, y, label, value, color='red', icon='eye'):
+    label_width = {'Profile views': 82, 'Public projects': 99}.get(label, len(label) * 7)
+    value_text = f'{value:,}' if isinstance(value, int) else str(value)
+    value_width = max(18, len(value_text) * 9.4)
+    width = 40 + label_width + 12 + 12 + value_width + 14
+    body = a.rect(x, y, round(width, 1), 38, 'panel', 12, 'line')
+    if icon == 'eye':
+        body += a.group(a.path('M0 6C3 2 7 0 11 0S19 2 22 6C19 10 15 12 11 12S3 10 0 6Z', 'red', 1.6), x + 15, y + 14)
+        body += a.circle(x + 26, y + 20, 2.6, 'red')
+    else:
+        body += a.group(a.path('M2 6C2 4.6 3.1 3.5 4.5 3.5H9L11.5 6H19.5C20.9 6 22 7.1 22 8.5V17.5C22 18.9 20.9 20 19.5 20H4.5C3.1 20 2 18.9 2 17.5V6Z', 'blue', 1.7), x + 13, y + 8)
+    body += a.text(x + 40, y + 23, label, 12, 'muted', 600)
+    divider = x + 40 + label_width + 12
+    body += a.path(f'M{divider} {y+9}V{y+29}', 'line', 1)
+    body += a.text(divider + 12, y + 24, value_text, 15, color, 600)
+    return body, width
+
+
+def hero(profile, static=False, theme='light', mobile=False, *, views=None, repos=None):
+    a = Art(theme)
+    description = f"{profile['role']} from {profile['location']}. {profile['tagline']}"
     if views is not None:
-        body += hero_views(a, 36, 494, views)
-    body+=a.text(675,520,'BASED IN INDIA',10,'muted',600,extra='letter-spacing="1.8"')+a.arrow(900,502,'red')
-    return a.finish(profile['name'],description,960,558,body,static)
+        description += f' {views:,} profile views.'
+    if repos is not None:
+        description += f' {repos} public projects.'
+    name_span = f'{escape(profile["first_name"])} <tspan fill="{a.color("red")}">{escape(profile["last_name"])}.</tspan>'
+    if mobile:
+        w, h = 480, 272
+        body = dot_pattern(a, 0, 0, w, h, 24) + a.circle(90, 130, 122, 'url(#halo)')
+        body += a.label(24, 38, '@' + profile['username'].upper(), 'red')
+        sx = w - 24 - 180
+        body += a.rect(sx, 20, 180, 30, 'panel', 15, 'line')
+        body += a.circle(sx + 17, 35, 5, 'mint', 'opacity=".35" class="ping"') + a.circle(sx + 17, 35, 3, 'mint')
+        body += a.text(sx + 28, 39, 'Open to collaboration', 11, 'ink', 600)
+        body += a.path(f'M24 56H{w-24}', 'line', 1)
+        body += hero_portrait(a, 24, 72, 118, 122, 22)
+        body += a.group(a.path('M-6 0H6M0 -6V6', 'yellow', 2), 148, 64, 'float')
+        body += a.group(a.circle(0, 0, 4, 'mint') + a.circle(0, 0, 8, 'none', f'stroke="{a.t["mint"]}" opacity=".4"'), 24, 198, 'float-slow')
+        body += (f'<text x="158" y="108" font-size="34" font-weight="600" letter-spacing="-1.4" '
+                 f'fill="{a.color("ink")}">{name_span}</text>')
+        body += a.text(160, 136, profile['role'], 14, weight=600)
+        loc_x = round(160 + len(profile['role']) * 7.3 + 10, 1)
+        body += a.text(loc_x, 135, '· ' + profile['location'], 12, 'muted', 600)
+        body += a.text(160, 160, profile['tagline'], 12, 'muted')
+        cx, chip_y = 24, 210
+        if views is not None:
+            chip, width = hero_chip(a, cx, chip_y, 'Profile views', views, 'red', 'eye')
+            body += chip
+            cx += width + 12
+        if repos is not None:
+            chip, _ = hero_chip(a, cx, chip_y, 'Public projects', repos, 'blue', 'folder')
+            body += chip
+        return a.finish(profile['name'], description, w, h, body, static)
+    w, h = 960, 340
+    body = dot_pattern(a, 0, 0, w, h, 28) + a.circle(800, 180, 244, 'url(#halo)')
+    body += a.label(36, 42, '@' + profile['username'].upper(), 'red')
+    sx = w - 36 - 192
+    body += a.rect(sx, 22, 192, 30, 'panel', 15, 'line')
+    body += a.circle(sx + 18, 37, 5, 'mint', 'opacity=".35" class="ping"') + a.circle(sx + 18, 37, 3, 'mint')
+    body += a.text(sx + 30, 41, 'Open to collaboration', 12, 'ink', 600)
+    body += a.path('M36 62H924', 'line', 1)
+    body += hero_portrait(a, 670, 56, 252, 260, 26)
+    body += a.group(a.path('M-8 0H8M0 -8V8', 'yellow', 2), 648, 52, 'float')
+    body += a.group(a.circle(0, 0, 5, 'mint') + a.circle(0, 0, 10, 'none', f'stroke="{a.t["mint"]}" opacity=".4"'), 648, 300, 'float-slow')
+    body += (f'<text x="34" y="152" font-size="62" font-weight="600" letter-spacing="-2.4" '
+             f'fill="{a.color("ink")}">{name_span}</text>')
+    body += a.text(36, 190, profile['role'], 19, weight=600)
+    loc_x = round(36 + len(profile['role']) * 9.9 + 14, 1)
+    body += a.text(loc_x, 188, '· ' + profile['location'], 15, 'muted', 600)
+    body += a.text(36, 218, profile['tagline'], 14, 'muted')
+    cx, chip_y = 36, 244
+    if views is not None:
+        chip, width = hero_chip(a, cx, chip_y, 'Profile views', views, 'red', 'eye')
+        body += chip
+        cx += width + 12
+    if repos is not None:
+        chip, _ = hero_chip(a, cx, chip_y, 'Public projects', repos, 'blue', 'folder')
+        body += chip
+    return a.finish(profile['name'], description, w, h, body, static)
 
 
 def activity(data, static=False, theme='light', mobile=False):
@@ -261,20 +307,6 @@ def build_social(profile,static=False,theme='light'):
             for kind,label,color,text_width in SOCIAL_PILLS}
 
 
-def footer(profile,static=False,theme='light',mobile=False):
-    a=Art(theme)
-    email=profile['links']['email']
-    if mobile:
-        body=a.circle(437,160,163,'url(#halo)')+a.label(29,35,'HAVE AN IDEA? / LET’S BUILD IT','red')
-        body+=a.text(27,91,'Good things start',30,weight=600)+a.text(27,131,'with a conversation.',29,'red',600)
-        body+=a.text(30,174,email,13,'muted')+a.arrow(423,148,'red',22)
-        return a.finish('Let’s build together','Contact Tanmay at '+email,480,203,body,static)
-    body=a.circle(810,70,226,'url(#halo)')+a.label(33,35,'HAVE AN IDEA? / LET’S BUILD IT','red')
-    body+=a.text(30,95,'Good things start with a conversation.',33,weight=600,extra='letter-spacing="-1"')+a.text(33,135,email,14,'muted')
-    body+=a.circle(879,88,36,'red')+a.arrow(867,76,'#ffffff',24)
-    return a.finish('Let’s build together','Contact Tanmay at '+email,960,171,body,static)
-
-
 def load_monthly_commits(path, username):
     if not path.exists():
         return None
@@ -296,7 +328,8 @@ def build_cards(profile,static=False,theme='light',*,views=None,commits=None):
     technology_path=ROOT/'data/technologies.json'
     technologies=json.loads(technology_path.read_text(encoding='utf-8')) if technology_path.exists() else None
     if metrics['username']!=profile['username'] or (technologies and technologies['username']!=profile['username']):raise ValueError('Repository metrics belong to another account')
-    cards={'hero.svg':hero(profile,static,theme,views=views),'hero-mobile.svg':hero(profile,static,theme,True,views=views),'footer.svg':footer(profile,static,theme),'footer-mobile.svg':footer(profile,static,theme,True)}
+    repos=metrics.get('repository_count')
+    cards={'hero.svg':hero(profile,static,theme,views=views,repos=repos),'hero-mobile.svg':hero(profile,static,theme,True,views=views,repos=repos)}
     cards.update(build_social(profile,static,theme))
     cards.update(build_analytics(profile,metrics,technologies,Art,static,theme))
     if commits is not None:
