@@ -1,6 +1,6 @@
 # Maintaining the profile
 
-This profile combines the supplied portrait with animated graphs and cards generated from public repository data. Poppins subset fonts are embedded in every card SVG; the compact social pills use the system UI font. The warm coral accent (`#ef463e`) and light paper background (`#fffaf7`) draw from [Tanmay's portfolio](https://takneekitanmay.tech); dark mode keeps a true black background with vivid chart colors. The animated SVG approach is inspired by [Avi Vashishta's README](https://www.avivashishta.com/blog/github-profile-readme-animated-svg-cards), with Tanmay's own data, projects, and artwork.
+This profile combines the supplied portrait with animated graphs and cards generated from public repository data. Poppins subset fonts are embedded in every card SVG; the compact social pills use the system UI font. The warm coral accent (`#ef463e`) and light paper background (`#fffaf7`) draw from [Tanmay's portfolio](https://takneekitanmay.tech); dark mode keeps a true black background with vivid chart colors. All cards use Tanmay's own data, projects, and artwork.
 
 ## What the percentages measure
 
@@ -22,7 +22,7 @@ The inputs record their date, scope, source evidence, and completeness:
 
 - `data/repository-metrics.json`: repository metadata, primary languages, stars, forks, and creation timeline.
 - `data/monthly-commits.json`: public commit counts grouped by month and the date of the last successful refresh.
-- `data/profile-views.json`: the view total reported by Komarev at the last successful refresh.
+- `data/profile-views.json`: the view total reported by the profile-views counter at the last successful refresh.
 - `data/technologies.json`: source-language and technology observations, repository counts, and percentage basis, when the technology audit is available.
 - `data/contributions.json`: exact daily activity from the verified initial cache or a subsequent successful contribution-calendar fetch. The current README does not render a contribution heatmap; the snapshot and fetch script are retained for optional future use.
 - `data/skills-catalog.json`: named technologies, authentic local logos, category order, supporting package families, and explicit exclusions.
@@ -50,7 +50,7 @@ The language and commit charts display their last successful refresh date. The m
 
 ## Profile views counter
 
-The hero shows the latest saved view total in a panel with an eye icon. The daily workflow reads the current total from Komarev and regenerates the hero. The README uses Komarev's tracking pixel beside the hero link to keep recording image requests; the pixel is not wrapped in the link. Repeat requests and GitHub's image caching affect the displayed total. [Komarev counter](https://github.com/antonkomarev/github-profile-views-counter)
+The hero shows the latest saved view total in a panel with an eye icon. The daily workflow reads the current total from the profile-views service and regenerates the hero. The README uses a tracking pixel beside the hero link to keep recording image requests; the pixel is not wrapped in the link. Repeat requests and GitHub's image caching affect the displayed total.
 
 ## Update data and render
 
@@ -127,7 +127,7 @@ To refresh the snapshot manually, run `python scripts/fetch_contributions.py`. I
 
 ## Publish and maintain
 
-The **Refresh profile graphs** workflow runs daily at **6:47 AM IST** on the default branch. It also runs when the workflow file changes on `main`. Use **Actions → Refresh profile graphs → Run workflow** for an on-demand refresh. The workflow uses GitHub's built-in token to fetch data, regenerate cards, and push changed assets back to the profile repository. If repository metadata is unavailable, publishing pauses. If GitHub commit search or Komarev is unavailable, the workflow keeps the last verified values for that source and publishes the other updates. [Workflow source](../.github/workflows/refresh-profile.yml)
+The **Refresh profile graphs** workflow runs daily at **6:47 AM IST** on the default branch. It also runs when the workflow file changes on `main`. Use **Actions → Refresh profile graphs → Run workflow** for an on-demand refresh. The workflow uses GitHub's built-in token to fetch data, regenerate cards, and push changed assets back to the profile repository. If repository metadata is unavailable, publishing pauses. If GitHub commit search or the profile-views service is unavailable, the workflow keeps the last verified values for that source and publishes the other updates. [Workflow source](../.github/workflows/refresh-profile.yml)
 
 A separate **Verify profile assets** workflow runs on pushes and pull requests. It regenerates the cards, README, and technology inventory and fails when the committed files differ from the generator output. [Verify workflow source](../.github/workflows/verify-profile.yml)
 

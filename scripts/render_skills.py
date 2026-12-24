@@ -58,6 +58,22 @@ def load_showcase(technology):
     return [group for group in groups.values() if group['skills']]
 
 
+def luminance(hex_color):
+    rgb = [int(hex_color[i:i+2], 16)/255 for i in (0, 2, 4)]
+    linear = [value/12.92 if value <= .04045 else ((value+.055)/1.055)**2.4 for value in rgb]
+    return .2126*linear[0] + .7152*linear[1] + .0722*linear[2]
+
+
+def is_neutral(color):
+    """True for black, white, and near-grayscale marks that must follow the theme."""
+    hex_color = color.lstrip('#')
+    if len(hex_color) != 6:
+        return False
+    channels = [int(hex_color[i:i+2], 16) for i in (0, 2, 4)]
+    value = luminance(hex_color)
+    return max(channels) - min(channels) <= 12 and (value < .05 or value > .9)
+
+
 def logo_markup(skill, x, y, size, theme):
     """Inline original logo artwork; viewing never needs image requests."""
     source = (ROOT / 'assets/technology-logos' / skill['logo']).read_text(encoding='utf-8')
@@ -92,7 +108,7 @@ def logo_markup(skill, x, y, size, theme):
     inner = ''.join(ET.tostring(child, encoding='unicode') for child in root if child.tag.rsplit('}', 1)[-1] != 'title')
     color = skill.get('color', '#777777')
     # Neutral black/white brand marks follow the theme for visibility.
-    if color.lower() in {'#000000', '#ffffff', '#111111', '#181818'}:
+    if is_neutral(color):
         color = '#fff8f3' if theme == 'dark' else '#211411'
     viewbox = root.get('viewBox', '0 0 24 24')
     return (f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="{escape(viewbox, quote=True)}" '
@@ -158,11 +174,7 @@ def skill_pages(a, technology, static=False, mobile=False):
             body += a.rect(round(x+13, 2), y+12, 17, 2, accent, 1, extra='opacity=".5"')
             # Brand marks sit in generous neutral wells with no invented symbols.
             color = skill.get('color', '#777777').lstrip('#')
-            def luminance(hex_color):
-                rgb = [int(hex_color[i:i+2], 16)/255 for i in (0, 2, 4)]
-                linear = [value/12.92 if value <= .04045 else ((value+.055)/1.055)**2.4 for value in rgb]
-                return .2126*linear[0] + .7152*linear[1] + .0722*linear[2]
-            neutral = color.lower() in {'000000','ffffff','111111','181818'}
+            neutral = is_neutral(color)
             brand_luminance = luminance(color)
             background_luminance = luminance(a.t['bg'].lstrip('#'))
             contrast = (max(brand_luminance, background_luminance)+.05)/(min(brand_luminance, background_luminance)+.05)
@@ -216,7 +228,7 @@ def stack_card(a, technology, static=False, mobile=False):
         width, padding, gap, columns, panel_width, row_gap = 480, 22, 12, 2, 212, 10
     else:
         width, padding, gap, columns, panel_width, row_gap = 960, 30, 14, 4, 214.5, 14
-    panel_height = 102
+    panel_height = 120
     rows = math.ceil(len(panels) / columns)
     top = 132 if mobile else 144
     height = top + rows * panel_height + (rows - 1) * row_gap + 24
@@ -238,10 +250,10 @@ def stack_card(a, technology, static=False, mobile=False):
         body += a.rect(round(x, 2), y, round(panel_width, 2), panel_height, 'panel', 16, 'line')
         body += a.label(round(x + 14, 2), y + 22, label, accent)
         for row_index, skill in enumerate(chosen):
-            chip_y = y + 31 + row_index * 21
-            body += a.rect(round(x + 14, 2), chip_y, 20, 20, 'bg', 6, 'line')
-            body += logo_markup(skill, round(x + 17, 2), chip_y + 3, 14, a.theme)
-            body += a.text(round(x + 42, 2), chip_y + 15, skill['name'], 12, 'ink', 600)
+            chip_y = y + 30 + row_index * 28
+            body += a.rect(round(x + 14, 2), chip_y, 26, 26, 'bg', 7, 'line')
+            body += logo_markup(skill, round(x + 16, 2), chip_y + 2, 22, a.theme)
+            body += a.text(round(x + 48, 2), chip_y + 17, skill['name'], 12, 'ink', 600)
     description = '; '.join(
         f"{label.title()}: {', '.join(skill['name'] for skill in chosen)}"
         for label, _, chosen in panels)
