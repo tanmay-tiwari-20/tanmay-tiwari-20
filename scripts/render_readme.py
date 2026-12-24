@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compose the profile README from the current generated-card manifest."""
+"""Compose the profile README from data/profile.json and the generated-card manifest."""
 from __future__ import annotations
 
 import argparse
@@ -8,33 +8,62 @@ import json
 from pathlib import Path
 import re
 import tempfile
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 import xml.etree.ElementTree as ET
 
 from fetch_profile_views import COUNTER_URL
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REQUIRED = {"hero.svg", "languages.svg", "skills-01.svg", "footer.svg"}
-SOCIAL_SMALL = {"social-linkedin", "social-instagram", "social-github", "social-email"}
-SOCIAL_GROUP = {"social-portfolio.svg", *(name + ".svg" for name in SOCIAL_SMALL)}
-ALT = {
-    "hero": "Tanmay Tiwari — full-stack developer from India. Building web apps and real-time experiences.",
-    "languages": "Primary programming languages, measured as the share of eligible repositories with each GitHub primary language.",
-    "activity": "Monthly public commits indexed by GitHub across the last 12 calendar months.",
-    "footer": "Let's build something together. Contact workwithtakneekitanmay@gmail.com.",
-}
+SVG = "{http://www.w3.org/2000/svg}"
+REQUIRED = {"hero.svg", "languages.svg", "stack.svg", "activity.svg", "footer.svg"}
+SOCIAL_ORDER = ("portfolio", "github", "linkedin", "x", "instagram", "email")
+SOCIAL = {f"social-{kind}.svg" for kind in SOCIAL_ORDER}
+PROFILE_TEXT_FIELDS = ("name", "first_name", "last_name", "role", "location", "tagline", "bio", "currently", "ask_me_about")
+LINK_FIELDS = ("portfolio", "github", "linkedin", "x", "instagram", "email")
 
 
-def social_links(profile: dict) -> dict[str, tuple[str, str]]:
-    """Destinations belong on README anchors, because SVGs are image content."""
-    return {
-        "social-portfolio": (profile["portfolio"], "Visit Tanmay Tiwari's portfolio — projects and creative web experiences."),
-        "social-linkedin": ("https://www.linkedin.com/in/tanmay-tiwari20/", "Connect with Tanmay Tiwari on LinkedIn."),
-        "social-instagram": ("https://www.instagram.com/takneekitanmay/", "Follow takneekitanmay on Instagram."),
-        "social-github": ("https://github.com/" + profile["username"], "Explore Tanmay Tiwari's GitHub profile and repositories."),
-        "social-email": ("mailto:" + profile["email"], "Email Tanmay at " + profile["email"] + "."),
-    }
+def svg_metadata(cards_root: Path, name: str):
+    root = ET.parse(cards_root / "light" / (name + ".svg")).getroot()
+    title = (root.findtext(SVG + "title") or "").strip()
+    desc = (root.findtext(SVG + "desc") or "").strip()
+    return root, title, desc
+
+
+def social_entries(profile: dict) -> list[tuple[str, str, str, str]]:
+    links = profile["links"]
+    github_handle = urlparse(links["github"]).path.strip("/").split("/")[0]
+    x_handle = urlparse(links["x"]).path.strip("/")
+    instagram_handle = urlparse(links["instagram"]).path.strip("/")
+    return [
+        ("portfolio", "Portfolio", links["portfolio"], f"Portfolio — {urlparse(links['portfolio']).netloc}"),
+        ("github", "GitHub", links["github"], f"GitHub — {github_handle}"),
+        ("linkedin", "LinkedIn", links["linkedin"], f"LinkedIn — {profile['name']}"),
+        ("x", "X", links["x"], f"X — @{x_handle}"),
+        ("instagram", "Instagram", links["instagram"], f"Instagram — @{instagram_handle}"),
+        ("email", "Email", "mailto:" + links["email"], f"Email — {links['email']}"),
+    ]
+
+
+def validate_profile(profile: dict) -> None:
+    for key in PROFILE_TEXT_FIELDS:
+        if not isinstance(profile.get(key), str) or not profile[key].strip():
+            raise ValueError(f"Profile field must be a non-empty string: {key}")
+    handle = profile.get("username")
+    if not isinstance(handle, str) or not re.fullmatch(r"[a-z0-9-]+", handle):
+        raise ValueError("Profile username must be a lowercase GitHub handle")
+    links = profile.get("links")
+    if not isinstance(links, dict):
+        raise ValueError("Profile links must be an object")
+    for key in LINK_FIELDS:
+        value = links.get(key)
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"Profile link is missing: {key}")
+        if key == "email":
+            if "@" not in value or value.startswith(("http://", "https://", "mailto:")):
+                raise ValueError("Profile email must be a bare address")
+        elif urlparse(value).scheme != "https":
+            raise ValueError(f"Profile link must use https: {key}")
 
 
 def validate_manifest(manifest: dict, cards_root: Path) -> set[str]:
@@ -48,10 +77,9 @@ def validate_manifest(manifest: dict, cards_root: Path) -> set[str]:
     if len(names) != len(set(names)):
         raise ValueError("The card manifest must contain a unique list of filenames")
     names = set(names)
-    if REQUIRED - names:
-        raise ValueError(f"Required profile cards are missing: {sorted(REQUIRED - names)}")
-    if SOCIAL_GROUP & names and not SOCIAL_GROUP.issubset(names):
-        raise ValueError(f"The social graphic group is incomplete: {sorted(SOCIAL_GROUP - names)}")
+    required = set(REQUIRED) | set(SOCIAL)
+    if required - names:
+        raise ValueError(f"Required README cards are missing: {sorted(required - names)}")
     for name in names:
         if name.endswith("-mobile.svg") and name.replace("-mobile.svg", ".svg") not in names:
             raise ValueError(f"Mobile card has no desktop counterpart: {name}")
@@ -66,8 +94,6 @@ def picture(name: str, names: set[str], alt: str, link: str | None = None,
     filename = name + ".svg"
     if filename not in names:
         raise ValueError(f"Requested card is absent from the manifest: {filename}")
-    if width not in {"100%", "49%"}:
-        raise ValueError("Figure width must be full-width or a half-row social link")
     mobile = name + "-mobile.svg"
     parts = ["<picture>"]
     if mobile in names:
@@ -86,77 +112,101 @@ def picture(name: str, names: set[str], alt: str, link: str | None = None,
     return "<p>\n" + figure + "\n</p>" if paragraph else figure
 
 
+def pill_picture(name: str, names: set[str], alt: str, link: str, width: int, height: int) -> str:
+    filename = name + ".svg"
+    if filename not in names:
+        raise ValueError(f"Requested card is absent from the manifest: {filename}")
+    figure = "\n".join([
+        "<picture>",
+        f'  <source media="(prefers-color-scheme: dark)" srcset="./cards/dark/{filename}" />',
+        f'  <img src="./cards/light/{filename}" width="{width}" height="{height}" alt="{escape(alt, quote=True)}" />',
+        "</picture>",
+    ])
+    return f'<a href="{escape(link, quote=True)}">\n{figure}\n</a>'
+
+
 def profile_views_pixel(username: str) -> str:
     """Record views with Komarev while the hero presents the last fetched total."""
     url = escape(COUNTER_URL + urlencode({"username": username, "style": "pixel"}), quote=True)
     return f'<img src="{url}" width="0" height="0" alt="" />'
 
 
-def render_readme(profile: dict, names: set[str], skill_descriptions: dict[str, str] | None = None,
-                  *, hero_alt: str = ALT["hero"]) -> str:
-    if profile.get("username") != "tanmay-tiwari-20":
-        raise ValueError("Profile does not belong to tanmay-tiwari-20")
-    portfolio = profile["portfolio"]
-    email = "mailto:" + profile["email"]
-    hero = picture("hero", names, hero_alt, paragraph=False)
-    tracker = profile_views_pixel(profile["username"])
-    hero_link = f'<p>\n<a href="{escape(portfolio, quote=True)}">\n{tracker}{hero}\n</a>\n</p>'
-    parts = ["<!-- Generated by scripts/render_readme.py from data/card-manifest.json. -->",
-             '<div align="center">', hero_link]
-    if SOCIAL_GROUP & names:
-        if not SOCIAL_GROUP.issubset(names):
-            raise ValueError("The social graphic group is incomplete")
-        links = social_links(profile)
-        url, alt = links["social-portfolio"]
-        parts.append(picture("social-portfolio", names, alt, url))
-        for row in (("social-linkedin", "social-instagram"), ("social-github", "social-email")):
-            figures = []
-            for name in row:
-                url, alt = links[name]
-                figures.append(picture(name, names, alt, url, width="49%", paragraph=False))
-            parts.append("<p>\n" + "\n".join(figures) + "\n</p>")
-    parts.append(picture("languages", names, ALT["languages"]))
+def render_readme(profile: dict, names: set[str], cards_root: Path) -> str:
+    validate_profile(profile)
+    links = profile["links"]
+    portfolio = links["portfolio"]
+    email = links["email"]
 
-    pages = sorted((name[:-4] for name in names if re.fullmatch(r"skills-\d{2,}\.svg", name)),
-                   key=lambda name: int(name.rsplit("-", 1)[1]))
+    hero_alt = f"{profile['name']} — {profile['role']} from {profile['location']}. {profile['tagline']}"
+    tracker = profile_views_pixel(profile["username"])
+    hero_link = (
+        f'<p>\n{tracker}<a href="{escape(portfolio, quote=True)}">\n'
+        f'{picture("hero", names, hero_alt, paragraph=False)}\n</a>\n</p>'
+    )
+    parts = [
+        "<!-- Generated by scripts/render_readme.py from data/profile.json and data/card-manifest.json. "
+        "Do not edit by hand — edit data/profile.json and run the render scripts (see docs/PROFILE.md). -->",
+        '<div align="center">',
+        hero_link,
+    ]
+
+    pills = []
+    for kind, _, url, alt in social_entries(profile):
+        name = "social-" + kind
+        root, _, _ = svg_metadata(cards_root, name)
+        width, height = root.get("width", ""), root.get("height", "")
+        if not width.isdigit() or not height.isdigit():
+            raise ValueError(f"Social pill has invalid dimensions: {name}")
+        pills.append(pill_picture(name, names, alt, url, int(width), int(height)))
+    parts.append("<p>\n" + "\n".join(pills) + "\n</p>")
+    parts.append("</div>")
+
+    parts.append(f"## Hi, I'm {profile['first_name']} 👋")
+    parts.append(profile["bio"])
+    parts.append("\n".join([
+        f"- 🔭 **Currently:** {profile['currently']}",
+        f"- 💬 **Ask me about:** {profile['ask_me_about']}",
+        f"- 📍 **Based in:** {profile['location']} · [Portfolio]({portfolio})",
+    ]))
+
+    parts.append("## Tech Stack & Tools")
+    _, stack_title, stack_desc = svg_metadata(cards_root, "stack")
+    parts.append(picture("stack", names, f"{stack_title}. {stack_desc}" if stack_desc else stack_title))
+
+    pages = sorted(
+        (name[:-4] for name in names if re.fullmatch(r"skills-\d{2,}\.svg", name)),
+        key=lambda name: int(name.rsplit("-", 1)[1]),
+    )
     if pages:
         numbers = [int(name.rsplit("-", 1)[1]) for name in pages]
         if numbers != list(range(1, len(numbers) + 1)):
             raise ValueError("Skill showcase pages must be consecutive, starting at 01")
+        total_tools = 0
+        skill_blocks = []
         for name in pages:
-            alt = (skill_descriptions or {}).get(name, "Real technologies used across Tanmay's GitHub projects")
-            parts.append(picture(name, names, alt + ". Authentic logo and name tiles."))
+            _, _, desc = svg_metadata(cards_root, name)
+            if not desc:
+                raise ValueError(f"Skill card is missing a description: {name}")
+            total_tools += len([item for item in desc.split(":", 1)[-1].split(";") if item.strip()])
+            skill_blocks.append(picture(name, names, desc))
+        parts.append("\n\n".join([
+            "<details>\n"
+            f"<summary><strong>Full skill inventory — {total_tools} tools with authentic logos</strong></summary>",
+            *skill_blocks,
+            "The skill tiles show real tools found in my public projects. "
+            "[Skill evidence and complete dependency inventory](./docs/TECHNOLOGIES.md) · "
+            "[Profile maintenance](./docs/PROFILE.md).",
+            "</details>",
+        ]))
 
-    if "activity.svg" in names:
-        parts.append(picture("activity", names, ALT["activity"]))
-    parts.extend([picture("footer", names, ALT["footer"], email), "</div>"])
+    parts.append("## GitHub in Numbers")
+    for name in ("languages", "activity"):
+        _, title, desc = svg_metadata(cards_root, name)
+        alt = f"{title}. {desc}" if desc else title
+        parts.append(picture(name, names, alt))
 
-    project_text = "\n".join(
-        f'- [{p["name"]}]({p["url"]}): {" ".join(p["description"])} Built with {p["stack"].replace(" / ", ", ")}.'
-        for p in profile["projects"])
-    parts.append(f'''<details>
-<summary>About me, projects, and links in plain text</summary>
-
-I'm **Tanmay Tiwari**, a full-stack developer from India. I build web applications, interactive 3D experiences, and products that bring people together. I'm currently working on personal projects and open to full-stack collaborations. Ask me about hackathons.
-
-### Projects
-
-{project_text}
-
-### Toolkit
-
-- **Frontend:** React, Next.js, TypeScript, JavaScript, Tailwind CSS.
-- **Backend:** Node.js, Express, MongoDB, Redis, Socket.IO.
-- **Creative web:** Three.js, React Three Fiber, GSAP, Framer Motion.
-- **Tools:** Docker, npm, Vercel Analytics, Vite, ESLint.
-
-### Find me
-
-[Portfolio]({portfolio}) · [GitHub](https://github.com/{profile["username"]}) · [LinkedIn](https://www.linkedin.com/in/tanmay-tiwari20/) · [Instagram](https://www.instagram.com/takneekitanmay/) · [X](https://x.com/TakneekiTanmay) · [Email]({email})
-
-The skill tiles show real tools found in my public projects. [Skill evidence and complete dependency inventory](./docs/TECHNOLOGIES.md) · [Profile maintenance](./docs/PROFILE.md).
-
-</details>''')
+    footer_alt = f"Have an idea? Let's build something together — email {email}."
+    parts.append(picture("footer", names, footer_alt, "mailto:" + email))
     return "\n\n".join(parts) + "\n"
 
 
@@ -170,15 +220,7 @@ def main():
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     profile = json.loads(args.profile.read_text(encoding="utf-8"))
     names = validate_manifest(manifest, args.cards_root)
-    skill_descriptions = {}
-    for filename in names:
-        if re.fullmatch(r"skills-\d{2,}\.svg", filename):
-            svg = ET.parse(args.cards_root / "light" / filename).getroot()
-            skill_descriptions[filename[:-4]] = svg.findtext("{http://www.w3.org/2000/svg}desc", default="Verified technologies")
-    hero_svg = ET.parse(args.cards_root / "light" / "hero.svg").getroot()
-    hero_description = hero_svg.findtext("{http://www.w3.org/2000/svg}desc")
-    hero_alt = f'{profile["name"]}. {hero_description}' if hero_description else ALT["hero"]
-    output = render_readme(profile, names, skill_descriptions, hero_alt=hero_alt)
+    output = render_readme(profile, names, args.cards_root)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=args.output.parent, delete=False) as file:
         file.write(output)

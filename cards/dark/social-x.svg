@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="65" height="38" viewBox="0 0 65 38" role="img" aria-labelledby="title desc" data-theme="dark">
+<title id="title">X link</title><desc id="desc">X — click to open.</desc><defs><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39130f"/><stop offset="1" stop-color="#000000"/></linearGradient>
+<linearGradient id="spectrum" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#ff6558"/><stop offset=".52" stop-color="#c799ff"/><stop offset="1" stop-color="#6bb5ff"/></linearGradient>
+<linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff6558" stop-opacity=".32"/><stop offset="1" stop-color="#ff6558" stop-opacity=".015"/></linearGradient>
+<linearGradient id="portrait" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b82f2b"/><stop offset=".65" stop-color="#ef463e"/><stop offset="1" stop-color="#ff977b"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ff6558" stop-opacity=".2"/><stop offset="1" stop-color="#ff6558" stop-opacity="0"/></radialGradient>
+<clipPath id="bounds"><rect width="65" height="38" rx="24"/></clipPath><linearGradient id="accent-blue" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#6bb5ff" stop-opacity=".6"/><stop offset="1" stop-color="#6bb5ff"/></linearGradient><linearGradient id="accent-violet" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#c799ff" stop-opacity=".6"/><stop offset="1" stop-color="#c799ff"/></linearGradient><linearGradient id="accent-red" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff6558" stop-opacity=".6"/><stop offset="1" stop-color="#ff6558"/></linearGradient><linearGradient id="accent-mint" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#44edba" stop-opacity=".6"/><stop offset="1" stop-color="#44edba"/></linearGradient><linearGradient id="accent-yellow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffc45c" stop-opacity=".6"/><stop offset="1" stop-color="#ffc45c"/></linearGradient><linearGradient id="accent-cyan" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#49dded" stop-opacity=".6"/><stop offset="1" stop-color="#49dded"/></linearGradient></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+@keyframes float {0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes breathe {0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes orbit {to{transform:rotate(360deg)}}
+@keyframes dash {from{stroke-dashoffset:0}to{stroke-dashoffset:var(--flow-offset)}}
+@keyframes nudge {0%,65%,100%{transform:translate(0,0)}80%{transform:translate(4px,-4px)}}
+@keyframes ping {0%,100%{opacity:.25;transform:scale(.95)}50%{opacity:.75;transform:scale(1.04)}}
+@keyframes cell-in {0%{opacity:.3;transform:scale(.65)}100%{opacity:1;transform:scale(1)}}
+@keyframes dot {0%,60%,100%{opacity:.25}30%{opacity:1}}
+@keyframes line-in {0%{stroke-dashoffset:1000}100%{stroke-dashoffset:0}}
+@keyframes meter-grow {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ring-ink {from{stroke-dasharray:0 1000}}
+@keyframes drift {0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-5px)}}
+@keyframes sweep {to{stroke-dashoffset:-240}}
+.float{animation:float 6s ease-in-out infinite}.float-slow{animation:float 8s ease-in-out -2s infinite}
+.breathe{animation:breathe 4s ease-in-out infinite}.orbit{transform-box:fill-box;transform-origin:center;animation:orbit 35s linear infinite}
+.flow{animation:dash var(--flow-duration) linear infinite}.arrow{animation:nudge 6s ease-in-out infinite}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 5s ease-in-out infinite}
+.cell{transform-box:fill-box;transform-origin:center;animation:cell-in .6s ease-out backwards}
+.typing{animation:dot 1.8s ease-in-out infinite}.draw{stroke-dasharray:1000;animation:line-in 2.4s ease-out backwards}
+.meter{transform-box:fill-box;transform-origin:left center;animation:meter-grow 1.5s cubic-bezier(.2,.8,.2,1) backwards}
+.segment{animation:ring-ink 1.8s ease-out backwards}
+.drift{animation:drift 7s ease-in-out infinite}.sweep{animation:sweep 14s linear infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g clip-path="url(#bounds)"><rect x="0" y="0" width="65" height="38" rx="24" fill="#000000" /><rect x="0.5" y="0.5" width="64" height="37" rx="19" fill="#100b0d" stroke="#352026" /><g transform="translate(13 10) scale(0.6)"><path d="M4 4L26 26M26 4L4 26" fill="none" stroke="#fff8f3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g><text x="44.5" y="24.5" font-size="13" fill="#fff8f3" font-weight="600" text-anchor="middle">X</text></g>
+<rect x="0.5" y="0.5" width="64" height="37" rx="24" fill="none" stroke="#352026" />
+</svg>

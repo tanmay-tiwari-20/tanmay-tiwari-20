@@ -8,16 +8,10 @@
     "activity.svg",
     "footer-mobile.svg",
     "footer.svg",
-    "heatmap-mobile.svg",
-    "heatmap.svg",
     "hero-mobile.svg",
     "hero.svg",
     "languages-mobile.svg",
     "languages.svg",
-    "project-network-mobile.svg",
-    "project-network.svg",
-    "repositories-mobile.svg",
-    "repositories.svg",
     "skills-01-mobile.svg",
     "skills-01.svg",
     "skills-02-mobile.svg",
@@ -38,7 +32,9 @@
     "social-github.svg",
     "social-instagram.svg",
     "social-linkedin.svg",
-    "social-portfolio-mobile.svg",
-    "social-portfolio.svg"
+    "social-portfolio.svg",
+    "social-x.svg",
+    "stack-mobile.svg",
+    "stack.svg"
   ]
 }

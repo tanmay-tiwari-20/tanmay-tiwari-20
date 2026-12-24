@@ -1,0 +1,35 @@
+name: Verify profile assets
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+
+      - name: Regenerate cards, README, and technology inventory
+        run: |
+          python scripts/render_cards.py
+          python scripts/render_readme.py
+          python scripts/render_technology_inventory.py
+
+      - name: Check generated files are current
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            git diff
+            echo '::error::Generated profile files are out of date. Run the render scripts locally and commit the result.'
+            exit 1
+          fi

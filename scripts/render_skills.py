@@ -183,3 +183,66 @@ def skill_pages(a, technology, static=False, mobile=False):
         cards[filename] = a.finish(group['title'] + ' — skills showcase', description,
                                    width, height, body, static)
     return cards
+
+
+STACK_SELECTION = (
+    ('languages', 'LANGUAGES', ('JavaScript', 'TypeScript', 'Python')),
+    ('interface', 'FRONTEND & UI', ('React', 'Next.js', 'Tailwind CSS')),
+    ('creative', 'MOTION & 3D', ('Three.js', 'GSAP', 'Motion')),
+    ('backend', 'BACKEND & AUTH', ('Node.js', 'Express', 'Socket.IO')),
+    ('data', 'DATA & STORAGE', ('MongoDB', 'PostgreSQL', 'Redis')),
+    ('platforms', 'PLATFORMS', ('Cloudinary', 'Stream', 'Google Gemini')),
+    ('tools', 'BUILD & TEST', ('Docker / Compose', 'Vite', 'Playwright')),
+    ('web3', 'BLOCKCHAIN', ('Hardhat', 'ethers.js', 'OpenZeppelin')),
+)
+
+
+def stack_card(a, technology, static=False, mobile=False):
+    """One compact card with a representative set of tools from every category."""
+    groups = {group['id']: group for group in load_showcase(technology)}
+    skills = {skill['name']: skill for group in groups.values() for skill in group['skills']}
+    panels = []
+    for group_id, label, names in STACK_SELECTION:
+        group = groups.get(group_id)
+        if group is None:
+            raise ValueError('Missing skill group for the stack card: ' + group_id)
+        chosen = []
+        for name in names:
+            if name not in skills:
+                raise ValueError('Stack card tool has no verified tile: ' + name)
+            chosen.append(skills[name])
+        panels.append((label, group.get('accent', 'blue'), chosen))
+    if mobile:
+        width, padding, gap, columns, panel_width, row_gap = 480, 22, 12, 2, 212, 10
+    else:
+        width, padding, gap, columns, panel_width, row_gap = 960, 30, 14, 4, 214.5, 14
+    panel_height = 102
+    rows = math.ceil(len(panels) / columns)
+    top = 132 if mobile else 144
+    height = top + rows * panel_height + (rows - 1) * row_gap + 24
+    body = a.label(padding, 34, 'TECH STACK / TOOLS I USE', 'red')
+    if mobile:
+        body += a.text(padding - 2, 74, 'Tools I build with.', 25, weight=600, extra='letter-spacing="-.8"')
+        body += a.text(padding, 98, 'Core stack at a glance — full 107-tool inventory below.', 11.5, 'muted')
+        body += a.path(f'M{padding} 116H{width - padding}', 'line', 1)
+    else:
+        body += a.text(padding - 2, 78, 'Tools I build with.', 34, weight=600, extra='letter-spacing="-1"')
+        body += a.text(padding, 104, 'A core stack at a glance — the full 107-tool inventory is below.', 12, 'muted')
+        body += a.path(f'M{padding} 124H{width - padding}', 'line', 1)
+        body += a.text(width - padding, 60, str(len(skills)), 38, 'red', 600, 'text-anchor="end" letter-spacing="-1"')
+        body += a.label(width - padding, 80, 'TOOLS IN FULL INVENTORY', 'muted', extra='text-anchor="end"')
+    for index, (label, accent, chosen) in enumerate(panels):
+        column, row = index % columns, index // columns
+        x = padding + column * (panel_width + gap)
+        y = top + row * (panel_height + row_gap)
+        body += a.rect(round(x, 2), y, round(panel_width, 2), panel_height, 'panel', 16, 'line')
+        body += a.label(round(x + 14, 2), y + 22, label, accent)
+        for row_index, skill in enumerate(chosen):
+            chip_y = y + 31 + row_index * 21
+            body += a.rect(round(x + 14, 2), chip_y, 20, 20, 'bg', 6, 'line')
+            body += logo_markup(skill, round(x + 17, 2), chip_y + 3, 14, a.theme)
+            body += a.text(round(x + 42, 2), chip_y + 15, skill['name'], 12, 'ink', 600)
+    description = '; '.join(
+        f"{label.title()}: {', '.join(skill['name'] for skill in chosen)}"
+        for label, _, chosen in panels)
+    return a.finish('Tech stack and tools', description, width, height, body, static)

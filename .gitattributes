@@ -1,0 +1,6 @@
+# Keep line endings stable across Windows, macOS, and Linux checkouts.
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.woff binary
+*.woff2 binary
