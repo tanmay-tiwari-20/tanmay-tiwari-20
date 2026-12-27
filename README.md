@@ -159,7 +159,7 @@ The skill tiles show real tools found in my public projects. [Skill evidence and
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./cards/dark/languages-mobile.svg" />
   <source media="(max-width: 600px)" srcset="./cards/light/languages-mobile.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./cards/dark/languages.svg" />
-  <img src="./cards/light/languages.svg" width="100%" alt="Primary language distribution. Percentages use repositories with each primary language, not code bytes. JavaScript: 46.94%; TypeScript: 24.49%; HTML: 12.24%; CSS: 8.16%; EJS: 4.08%; C#: 2.04%; Python: 2.04%" />
+  <img src="./cards/light/languages.svg" width="100%" alt="Primary language distribution. Percentages use repositories with each primary language, not code bytes. JavaScript: 47.92%; TypeScript: 22.92%; HTML: 12.50%; CSS: 8.33%; EJS: 4.17%; C#: 2.08%; Python: 2.08%" />
 </picture>
 </p>
 
@@ -168,6 +168,6 @@ The skill tiles show real tools found in my public projects. [Skill evidence and
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./cards/dark/activity-mobile.svg" />
   <source media="(max-width: 600px)" srcset="./cards/light/activity-mobile.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./cards/dark/activity.svg" />
-  <img src="./cards/light/activity.svg" width="100%" alt="Monthly commits. 368 public commits through 2026-12-26. 2026-01: 0. 2026-02: 1. 2026-03: 20. 2026-04: 0. 2026-05: 0. 2026-06: 25. 2026-07: 55. 2026-08: 60. 2026-09: 17. 2026-10: 63. 2026-11: 107. 2026-12: 20" />
+  <img src="./cards/light/activity.svg" width="100%" alt="Monthly commits. 361 public commits through 2026-12-27. 2026-01: 0. 2026-02: 1. 2026-03: 20. 2026-04: 0. 2026-05: 0. 2026-06: 20. 2026-07: 55. 2026-08: 60. 2026-09: 17. 2026-10: 63. 2026-11: 107. 2026-12: 18" />
 </picture>
 </p>

@@ -1,20 +1,20 @@
 {
   "username": "tanmay-tiwari-20",
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-27",
   "scope": "public non-fork repositories, excluding profile repo",
-  "repository_count": 49,
+  "repository_count": 48,
   "stars": 7,
   "forks": 3,
   "language_total_bytes": null,
   "language_bytes_available": false,
-  "language_repositories": 49,
+  "language_repositories": 48,
   "language_percentage_basis": "primary language by repository count; denominator is eligible repositories with a non-null GitHub primary language",
   "language_data_source": "GitHub repository metadata language field; this is not byte usage or framework proficiency",
   "languages": [
     {
       "name": "JavaScript",
       "repository_count": 23,
-      "percent": 46.94,
+      "percent": 47.92,
       "repository_names": [
         "Apple-iPhone15",
         "book-store-website",
@@ -43,8 +43,8 @@
     },
     {
       "name": "TypeScript",
-      "repository_count": 12,
-      "percent": 24.49,
+      "repository_count": 11,
+      "percent": 22.92,
       "repository_names": [
         "4th-Dimension",
         "Baithak",
@@ -54,7 +54,6 @@
         "PitchDeck",
         "Portfolio-2.0",
         "Samyoj",
-        "Strot",
         "Unoverse",
         "vivid",
         "Wastify"
@@ -63,7 +62,7 @@
     {
       "name": "HTML",
       "repository_count": 6,
-      "percent": 12.24,
+      "percent": 12.5,
       "repository_names": [
         "3d-Cube",
         "3D-Robo",
@@ -76,7 +75,7 @@
     {
       "name": "CSS",
       "repository_count": 4,
-      "percent": 8.16,
+      "percent": 8.33,
       "repository_names": [
         "GSAP",
         "obys-agency",
@@ -87,7 +86,7 @@
     {
       "name": "EJS",
       "repository_count": 2,
-      "percent": 4.08,
+      "percent": 4.17,
       "repository_names": [
         "InstaClone",
         "Pinterest"
@@ -96,7 +95,7 @@
     {
       "name": "C#",
       "repository_count": 1,
-      "percent": 2.04,
+      "percent": 2.08,
       "repository_names": [
         "Crest"
       ]
@@ -104,7 +103,7 @@
     {
       "name": "Python",
       "repository_count": 1,
-      "percent": 2.04,
+      "percent": 2.08,
       "repository_names": [
         "IPL-Captaincy-Analysis"
       ]
@@ -238,38 +237,38 @@
     },
     {
       "month": "2026-06",
-      "repository_count": 2,
-      "cumulative_repositories": 43
+      "repository_count": 1,
+      "cumulative_repositories": 42
     },
     {
       "month": "2026-07",
       "repository_count": 0,
-      "cumulative_repositories": 43
+      "cumulative_repositories": 42
     },
     {
       "month": "2026-08",
       "repository_count": 1,
-      "cumulative_repositories": 44
+      "cumulative_repositories": 43
     },
     {
       "month": "2026-09",
       "repository_count": 0,
-      "cumulative_repositories": 44
+      "cumulative_repositories": 43
     },
     {
       "month": "2026-10",
       "repository_count": 2,
-      "cumulative_repositories": 46
+      "cumulative_repositories": 45
     },
     {
       "month": "2026-11",
       "repository_count": 3,
-      "cumulative_repositories": 49
+      "cumulative_repositories": 48
     },
     {
       "month": "2026-12",
       "repository_count": 0,
-      "cumulative_repositories": 49
+      "cumulative_repositories": 48
     }
   ],
   "creation_timeline_basis": "Repository created_at month in UTC; counts repositories created, not commits or contributions",
@@ -816,7 +815,7 @@
       "stargazers_count": 1,
       "forks_count": 0,
       "created_at": "2026-10-18T17:40:47Z",
-      "pushed_at": "2026-12-25T09:33:14Z",
+      "pushed_at": "2026-12-26T09:07:40Z",
       "visibility": "public",
       "primary_language": "TypeScript",
       "languages": null,
@@ -1054,25 +1053,6 @@
       ]
     },
     {
-      "name": "Strot",
-      "full_name": "tanmay-tiwari-20/Strot",
-      "html_url": "https://github.com/tanmay-tiwari-20/Strot",
-      "fork": false,
-      "archived": false,
-      "default_branch": "main",
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "created_at": "2026-06-14T20:36:21Z",
-      "pushed_at": "2026-12-11T19:14:47Z",
-      "visibility": "public",
-      "primary_language": "TypeScript",
-      "languages": null,
-      "language_bytes_available": false,
-      "sources": [
-        "https://api.github.com/users/tanmay-tiwari-20/repos?type=owner&per_page=100&page=1"
-      ]
-    },
-    {
       "name": "tailwind",
       "full_name": "tanmay-tiwari-20/tailwind",
       "html_url": "https://github.com/tanmay-tiwari-20/tailwind",
@@ -1117,7 +1097,7 @@
       "fork": false,
       "archived": false,
       "default_branch": "main",
-      "stargazers_count": 2,
+      "stargazers_count": 3,
       "forks_count": 0,
       "created_at": "2026-06-28T13:09:18Z",
       "pushed_at": "2026-11-15T20:23:34Z",
@@ -1220,9 +1200,9 @@
     "endpoint": "/users/tanmay-tiwari-20/repos?type=owner",
     "per_page": 100,
     "page_counts": [
-      51
+      50
     ],
-    "metadata_verified_count": 51
+    "metadata_verified_count": 50
   },
   "source_urls": [
     "https://api.github.com/users/tanmay-tiwari-20/repos?type=owner&per_page=100&page=1"
